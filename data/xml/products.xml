@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<products>
+    <product category="Shoes">
+        <id>1</id>
+        <img>../../assets/images/sample.jpg</img>
+        <name>Lebron White</name>
+        <description>Nike shoes</description>
+        <price>Php 150.00</price>
+        <quantity>69</quantity>
+        <tags>Basketball</tags>
+    </product>
+    <product category="Wala">
+        <id>2</id>
+        <img>../../assets/images/cc logo.jpg</img>
+        <name>Code Chronyxx</name>
+        <description>asdasd</description>
+        <price>0.05</price>
+        <quantity>5</quantity>
+        <tags>adasdasd</tags>
+    </product>
+</products>

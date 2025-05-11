@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<carts>
+    <!-- ID is yung username ng CLIENT/USER -->
+    <cart id = "Lebron">
+        <product>
+            <id></id>
+            <quantity></quantity>
+        </product>
+    </cart>
+</carts>
