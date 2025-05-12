@@ -23,7 +23,7 @@
                     $_SESSION['client_logged_in'] = true;
                     $_SESSION['client_username'] = $client['username'];
                     echo "<script>alert('Log in Successful');</script>";
-                    echo "<script>window.location.href='client_dashboard.php';</script>";
+                    echo "<script>window.location.href='main_menu.php';</script>";
                     exit();
                 } 
                 else {

@@ -9,7 +9,8 @@
         <quantity>69</quantity>
         <tags>Basketball</tags>
     </product>
-    <product category="Wala">
+    
+    <product category="Shoes">
         <id>2</id>
         <img>../../assets/images/cc logo.jpg</img>
         <name>Code Chronyxx</name>
@@ -18,4 +19,45 @@
         <quantity>5</quantity>
         <tags>adasdasd</tags>
     </product>
+
+    <product category="Electronics">
+        <id>7</id>
+        <img>../../assets/images/smartwatch-x.jpg</img>
+        <name>SmartWatch X</name>
+        <description>Advanced fitness tracker with heart rate monitoring and GPS.</description>
+        <price>149.99</price>
+        <quantity>10</quantity>
+        <tags>wearable,fitness,smartwatch</tags>
+    </product>
+
+    <product category="Clothing">
+        <id>8</id>
+        <img>../../assets/images/hoodie-pro.jpg</img>
+        <name>Hoodie Pro</name>
+        <description>Warm and breathable hoodie for all-season comfort.</description>
+        <price>45.00</price>
+        <quantity>25</quantity>
+        <tags>hoodie,comfort,casual</tags>
+    </product>
+
+    <product category="Accessories">
+        <id>9</id>
+        <img>../../assets/images/leather-wallet.jpg</img>
+        <name>Classic Leather Wallet</name>
+        <description>Minimalist wallet made from premium genuine leather.</description>
+        <price>30.00</price>
+        <quantity>40</quantity>
+        <tags>wallet,leather,accessory</tags>
+    </product>
+
+    <product category="Home">
+        <id>10</id>
+        <img>../../assets/images/led-lamp.jpg</img>
+        <name>LED Study Lamp</name>
+        <description>Energy-saving LED lamp with adjustable brightness.</description>
+        <price>22.50</price>
+        <quantity>15</quantity>
+        <tags>lamp,home,study,led</tags>
+    </product>
+
 </products>
