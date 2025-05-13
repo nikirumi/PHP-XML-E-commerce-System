@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <users>
     <user id = "Lebron">
-        <fname></fname>
-        <mname></mname>
-        <lname></lname>
-        <address></address>
+        <fname>Lebron James</fname>
+        <mname>Macalinao</mname>
+        <lname>Santos</lname>
+        <address>Miami, Bulacan</address>
     </user>
 </users>

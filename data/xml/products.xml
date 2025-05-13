@@ -5,7 +5,7 @@
         <img>../../assets/images/sample.jpg</img>
         <name>Lebron White</name>
         <description>Nike shoes</description>
-        <price>Php 150.00</price>
+        <price>150.00</price>
         <quantity>69</quantity>
         <tags>Basketball</tags>
     </product>
@@ -60,4 +60,64 @@
         <tags>lamp,home,study,led</tags>
     </product>
 
+      <product category="Shoes">
+        <id>11</id>
+        <img>../../assets/images/airmax-red.jpg</img>
+        <name>AirMax Red</name>
+        <description>Stylish red Nike AirMax for everyday wear.</description>
+        <price>180.00</price>
+        <quantity>20</quantity>
+        <tags>running,comfort</tags>
+    </product>
+
+    <product category="Shoes">
+        <id>12</id>
+        <img>../../assets/images/adidas-ultraboost.jpg</img>
+        <name>Adidas Ultraboost</name>
+        <description>High-performance shoes with responsive cushioning.</description>
+        <price>200.00</price>
+        <quantity>15</quantity>
+        <tags>running,boost,adidas</tags>
+    </product>
+
+    <product category="Shoes">
+        <id>13</id>
+        <img>../../assets/images/vans-classic.jpg</img>
+        <name>Vans Classic</name>
+        <description>Timeless black Vans with white stripes.</description>
+        <price>65.00</price>
+        <quantity>30</quantity>
+        <tags>skate,casual</tags>
+    </product>
+
+    <product category="Shoes">
+        <id>14</id>
+        <img>../../assets/images/converse-allstar.jpg</img>
+        <name>Converse All-Star</name>
+        <description>Classic Converse high-top in black and white.</description>
+        <price>55.00</price>
+        <quantity>50</quantity>
+        <tags>classic,converse,casual</tags>
+    </product>
+
+    <product category="Shoes">
+        <id>15</id>
+        <img>../../assets/images/puma-runner.jpg</img>
+        <name>Puma Runner</name>
+        <description>Lightweight trainers designed for long-distance comfort.</description>
+        <price>75.00</price>
+        <quantity>22</quantity>
+        <tags>puma,trainer</tags>
+    </product>
+
+    <product category="Shoes">
+        <id>16</id>
+        <img>../../assets/images/reebok-flex.jpg</img>
+        <name>Reebok Flex</name>
+        <description>Durable and flexible shoes for gym and training.</description>
+        <price>85.00</price>
+        <quantity>18</quantity>
+        <tags>reebok,training,gym</tags>
+    </product>
+    
 </products>
