@@ -1,61 +1,68 @@
 <?php
+    session_start();
     use PHPMailer\PHPMailer\PHPMailer;
     use PHPMailer\PHPMailer\Exception;
-
     require '../../vendor/autoload.php';
 
-    $xmlFile = '../../data/xml/users.xml';
-
     if (isset($_POST['email'])) {
-        $email = $_POST['email'];
+        $email = trim($_POST['email']);
+        $xmlFile = '../../data/xml/users.xml';
 
-        if (file_exists($xmlFile)) {
-            $xml = simplexml_load_file($xmlFile);
-            $emailExists = false;
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            echo "Invalid email format.";
+            exit;
+        }
 
-            foreach ($xml->user as $user) {
-                if ((string)$user->email == $email) {
-                    $emailExists = true;
-                    break;
-                }
+        if (!file_exists($xmlFile)) {
+            echo "User data not found.";
+            exit;
+        }
+
+        $xml = simplexml_load_file($xmlFile);
+        $emailExists = false;
+
+        foreach ($xml->user as $user) {
+            if ((string)$user->email === $email) {
+                $emailExists = true;
+                break;
             }
+        }
 
-            if ($emailExists) {
-                $otp = rand(100000, 999999);
+        if (!$emailExists) {
+            echo "Email not found.";
+            exit;
+        }
 
-                try {
-                    $mail = new PHPMailer(true);
-                    $mail->isSMTP();
-                    $mail->Host = 'smtp.gmail.com';
-                    $mail->SMTPAuth = true;
-                    $mail->Username = 'cherubim.of.heaven.2024@gmail.com';
-                    $mail->Password = 'noicohwcwuizfooq';
-                    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-                    $mail->Port = 587;
+        $otp = rand(100000, 999999);
+        $_SESSION['otp'] = $otp;
+        $_SESSION['otp_email'] = $email;
+        $_SESSION['otp_expiration'] = time() + 300;
 
-                    $mail->setFrom('no-reply@example.com', 'OTP Service');
-                    $mail->addAddress($email);
+        try {
+            $mail = new PHPMailer(true);
+            $mail->isSMTP();
+            $mail->Host = 'smtp.gmail.com';
+            $mail->SMTPAuth = true;
+            $mail->Username = 'cherubim.of.heaven.2024@gmail.com';
+            $mail->Password = 'noicohwcwuizfooq';
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+            $mail->Port = 587;
 
-                    $mail->isHTML(true);
-                    $mail->Subject = 'Your OTP Code';
-                    $mail->Body    = 'Your OTP code is: ' . $otp;
+            $mail->setFrom('no-reply@example.com', 'OTP System');
+            $mail->addAddress($email);
 
-                    $mail->send();
-                    echo "OTP has been sent to your email.";
-                } 
-                catch (Exception $e) {
-                    echo "Failed to send OTP. Error: {$mail->ErrorInfo}";
-                }
-            } 
-            else {
-                echo "Email not found. Please check the email and try again.";
-            }
+            $mail->isHTML(true);
+            $mail->Subject = 'Your OTP Code';
+            $mail->Body = "Your OTP is <strong>$otp</strong>. It expires in 5 minutes.";
+
+            $mail->send();
+            echo "OTP has been sent to your email.";
         } 
-        else {
-            echo "Error loading XML file.";
+        catch (Exception $e) {
+            echo "Mailer error: " . $mail->ErrorInfo;
         }
     } 
     else {
-        echo "Email address is required.";
+        echo "Email is required.";
     }
 ?>

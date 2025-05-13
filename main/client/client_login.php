@@ -53,7 +53,7 @@
         <title>Client Login</title>
         <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="../../assets/js/bootstrap.bundle.min.js"></script>
     </head>
     <body>
         <h1>CLIENT (USER) LOGIN</h1>
