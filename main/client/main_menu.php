@@ -4,7 +4,7 @@
     session_start();
 
     if (!isset($_SESSION['client_logged_in']) || $_SESSION['client_logged_in'] !== true) {
-        header('Location: client-login.php');
+        header('Location: client_login.php');
         exit();
     }
 

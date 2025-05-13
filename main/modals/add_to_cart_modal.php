@@ -4,7 +4,7 @@
     session_start();
 
     if (!isset($_SESSION['client_logged_in']) || $_SESSION['client_logged_in'] !== true) {
-        header('Location: client-login.php');
+        header('Location: client_login.php');
         exit();
     }
 
@@ -78,7 +78,7 @@
         <div class="custom-modal-box">
             <button type="button" class="btn-close" aria-label="Close"
                     onclick="this.closest('.custom-modal-overlay').remove();"></button>
-            <h5 class="mb-3 text-primary">🛒 Add to Cart</h5>
+            <h5 class="mb-3 text-primary">Add to Cart</h5>
             <p><strong><?= $productName ?></strong></p>
 
             <form action="../modals/add_to_cart_modal.php" method="post">

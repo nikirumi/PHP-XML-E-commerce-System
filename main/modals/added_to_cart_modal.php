@@ -3,7 +3,7 @@
     session_start();
 
     if (!isset($_SESSION['client_logged_in']) || $_SESSION['client_logged_in'] !== true) {
-        header('Location: client-login.php');
+        header('Location: client_login.php');
         exit();
     }
 
@@ -27,7 +27,7 @@
             <div class="custom-modal-box">
                 <button type="button" class="btn-close" aria-label="Close"
                         onclick="this.closest('.custom-modal-overlay').remove();"></button>
-                <h5 class="mb-3 text-success">✅ Added to Cart</h5>
+                <h5 class="mb-3 text-success">Added to Cart</h5>
                 <p><strong><?= $productName ?></strong> has been added to your cart.</p>
                 <a href="cart.php" class="btn btn-outline-primary btn-sm me-2">Go to Cart</a>
                 <button type="button" class="btn btn-secondary btn-sm" onclick="window.location.href = '../client/main_menu.php';">Continue Shopping</button>
