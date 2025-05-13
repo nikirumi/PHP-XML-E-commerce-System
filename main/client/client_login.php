@@ -46,22 +46,46 @@
 ?>
 
 <!DOCTYPE html>
-    <html lang="en">
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Client Login</title>
         <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
     </head>
     <body>
         <h1>CLIENT (USER) LOGIN</h1>
-        <form action = "client_login.php" method = "POST">
-            <input type = "text" placeholder = "username" name = "username" id = "username" value = ""/><br>
-            <input type = "text" placeholder = "password" name = "password" id = "password" value = ""/><br>
+        <form action="client_login.php" method="POST">
+            <input type="text" placeholder="username" name="username" id="username" value=""/><br>
+            <input type="password" placeholder="password" name="password" id="password" value="" autocomplete="new-password"/><br>
             <button type="submit" name="login">Login</button><br>
-            <a href="forgot_password.php">Forgot Password?</a><br>
+            <a href="javascript:void(0);" id="forgotPasswordLink">Forgot Password?</a><br>
             <a href="registration.php">No account yet? Click here to register.</a>
         </form>
+
         <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script>
+            $(document).ready(function() {
+        
+                $('#forgotPasswordLink').on('click', function(e) {
+                    e.preventDefault();
+
+                    $.ajax({
+                        url: '../modals/email_modal.php',  
+                        type: 'GET',
+                        success: function(response) {
+                            $('body').append(response);
+
+                            $('#otpModal').modal('show');
+                        },
+                        error: function() {
+                            alert('Error loading OTP form!');
+                        }
+                    });
+                });
+            });
+        </script>
     </body>
 </html>
