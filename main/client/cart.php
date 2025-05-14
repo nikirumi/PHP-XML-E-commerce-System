@@ -43,60 +43,66 @@
     </style>
 </head>
 <body>
-    <div class="container cart-container">
-        <h2 class="mb-4 text-primary">Your Cart</h2>
+    <div id="cart-content">
+        <div class="container cart-container">
+            <h2 class="mb-4 text-primary">Your Cart</h2>
 
-       <!-- Headers -->
-        <div class="row fw-bold border-bottom pb-2">
-            <div class="col-md-2"></div>
-            <div class="col-md-3">Product</div>
-            <div class="col-md-2 text-center">Price</div>
-            <div class="col-md-2 text-center">Quantity</div>
-            <div class="col-md-2 text-end">Subtotal</div>
-        </div>
-        <?php 
-            $productsXML = new DOMDocument();
-            $productsXML->load("../../data/xml/products.xml");
-            $products = $productsXML->getElementsByTagName("product");
+        <!-- Headers -->
+            <div class="row fw-bold border-bottom pb-2">
+                <div class="col-md-2"></div>
+                <div class="col-md-3">Product</div>
+                <div class="col-md-2 text-center">Price</div>
+                <div class="col-md-2 text-center">Quantity</div>
+                <div class="col-md-2 text-end">Subtotal</div>
+                
+            </div>
+            <?php 
+                $productsXML = new DOMDocument();
+                $productsXML->load("../../data/xml/products.xml");
+                $products = $productsXML->getElementsByTagName("product");
 
-            foreach ($carts as $cart) {
-                if ($cart->getAttribute("id") === $username) {
-                    foreach ($cart->getElementsByTagName("product") as $productInCart) {
-                        $productId = $productInCart->getElementsByTagName("id")[0]->nodeValue;
-                        $quantity = $productInCart->getElementsByTagName("quantity")[0]->nodeValue;
+                foreach ($carts as $cart) {
+                    if ($cart->getAttribute("id") === $username) {
+                        foreach ($cart->getElementsByTagName("product") as $productInCart) {
+                            $productId = $productInCart->getElementsByTagName("id")[0]->nodeValue;
+                            $quantity = $productInCart->getElementsByTagName("quantity")[0]->nodeValue;
 
-                        foreach ($products as $product) {
-                            $id = $product->getElementsByTagName("id")[0]->nodeValue;
-                            if ($id == $productId) {
-                                $image = $product->getElementsByTagName("img")[0]->nodeValue;
-                                $imagePath = "../../assets/images/" . $image;
-                                $productName = $product->getElementsByTagName("name")[0]->nodeValue;
-                                $price = $product->getElementsByTagName("price")[0]->nodeValue;
-                                $subtotal = $price * $quantity;
-                            
-                               echo '
-                                <div class="row cart-item align-items-center">
-                                    <div class="col-md-2">
-                                        <img src="'.htmlspecialchars($imagePath).'" alt="'.htmlspecialchars($productName).'" class="img-fluid" style="max-height: 80px;">
-                                    </div>
-                                    <div class="col-md-3">'.htmlspecialchars($productName).'</div>
-                                    <div class="col-md-2 text-center">₱'.number_format($price, 2).'</div>
-                                    <div class="col-md-2 text-center">
-                                        <input type="number" class="form-control text-center quantity-input" value="'.$quantity.'" min="1" max="99" data-price="'.$price.'"  data-id="'.$productId.'">
-                                    </div>
-                                    <div class="col-md-2 text-end subtotal">₱'.number_format($subtotal, 2).'</div>
-                                </div>';
-                                break;
+                            foreach ($products as $product) {
+                                $id = $product->getElementsByTagName("id")[0]->nodeValue;
+                                if ($id == $productId) {
+                                    $image = $product->getElementsByTagName("img")[0]->nodeValue;
+                                    $imagePath = "../../assets/images/" . $image;
+                                    $productName = $product->getElementsByTagName("name")[0]->nodeValue;
+                                    $price = $product->getElementsByTagName("price")[0]->nodeValue;
+                                    $subtotal = $price * $quantity;
+                                
+                                echo '
+                                    <div class="row cart-item align-items-center">
+                                        <div class="col-md-2">
+                                            <img src="'.htmlspecialchars($imagePath).'" alt="'.htmlspecialchars($productName).'" class="img-fluid" style="max-height: 80px;">
+                                        </div>
+                                        <div class="col-md-3">'.htmlspecialchars($productName).'</div>
+                                        <div class="col-md-2 text-center">₱'.number_format($price, 2).'</div>
+                                        <div class="col-md-2 text-center">
+                                            <input type="number" class="form-control text-center quantity-input" value="'.$quantity.'" min="1" max="99" data-price="'.$price.'"  data-id="'.$productId.'">
+                                        </div>
+                                        <div class="col-md-2 text-end subtotal">₱'.number_format($subtotal, 2).'</div>
+                                        <div class="col-md-1 text-end">
+                                            <button class="btn btn-danger btn-sm delete-btn" data-id="'.$productId.'">Delete</button>
+                                        </div>
+                                    </div>';
+                                    break;
+                                }
                             }
                         }
                     }
                 }
-            }
-        ?>
-        <!-- Total -->
-        <div class="row justify-content-end mt-4">
-            <div class="col-md-4 text-end cart-total">
-                Total: <span id="cart-total">₱500.00</span>
+            ?>
+            <!-- Total -->
+            <div class="row justify-content-end mt-4">
+                <div class="col-md-4 text-end cart-total">
+                    Total: <span id="cart-total">₱500.00</span>
+                </div>
             </div>
         </div>
     </div>
@@ -127,11 +133,33 @@
                     error: function() {
                         alert('Error loading modal.');
                     }
-            });
-
+                });
             });
             document.getElementById('cart-total').textContent = `₱${total.toFixed(2)}`;
         }
+
+        $(document).ready(function() {
+            $('.delete-btn').on('click', function() {
+                var productId = $(this).data('id');
+                
+                if (confirm('Are you sure you want to delete this item from your cart?')) {
+                    $.ajax({
+                        url: 'delete_cart_product.php',
+                        type: 'POST',
+                        data: {
+                            product_id: productId,
+                        },
+                        success: function(response) {
+                                location.reload();
+                        },
+                        error: function() {
+                            alert('Error loading modal.');
+                        }
+                    });
+                }
+            });
+        });
+
 
         document.querySelectorAll('.quantity-input').forEach(input => {
             input.addEventListener('change', updateTotals);
