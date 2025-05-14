@@ -66,6 +66,7 @@
         </form>
 
         <script src="assets/js/bootstrap.bundle.min.js"></script>
+
         <script>
             $(document).ready(function() {
         
@@ -77,7 +78,6 @@
                         type: 'GET',
                         success: function(response) {
                             $('body').append(response);
-
                             $('#otpModal').modal('show');
                         },
                         error: function() {

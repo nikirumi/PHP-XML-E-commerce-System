@@ -23,7 +23,9 @@
             echo "<h1>WELCOME, ADMIN ".$_SESSION['admin_username']."</h1>";
         ?>
         <a href = "manage_products.php">Manage Products</a><br>
-        <a href = "../logout.php">Logout</a>
+        <a href = "../logout.php">Logout</a><br>
+        <a href = "admin_view_users.php">View Client Users</a>
+
         <script src="assets/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>

@@ -44,10 +44,12 @@
                         $imageNode = $p->getElementsByTagName("img")->item(0);
                         $nameNode = $p->getElementsByTagName("name")->item(0);
                         $priceNode = $p->getElementsByTagName("price")->item(0);
+                        $quantityNode = $p->getElementsByTagName("quantity")->item(0);
 
                         $image = $imageNode ? $imageNode->nodeValue : '../../assets/images/default.png'; // fallback image
                         $name = $nameNode ? $nameNode->nodeValue : 'Unnamed Product';
                         $price = $priceNode ? $priceNode->nodeValue : '0.00';
+                        $quantity = $quantityNode ? $quantityNode->nodeValue : '0';
 
                         echo '
                         <div class="card" style="width: 18rem;">
@@ -55,6 +57,7 @@
                             <div class="card-body">
                                 <h5 class="card-title">' . $name . '</h5>
                                 <p class="card-text">₱' . $price . '</p>
+                                <p class="card-text">' . $quantity . " left".'</p>
                                 <button class="btn btn-primary add-to-cart-btn" data-id="' . $p->getElementsByTagName("id")->item(0)->nodeValue . '" data-name="' . $name . '" data-price="' . $price . '">Add to Cart</button>
                                 <a href="#" class="btn btn-primary">Check Out</a>
                             </div>
@@ -68,6 +71,7 @@
                     $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
                     if ($page < 1) $page = 1;
 
+
                     $startIndex = ($page - 1) * $productsPerPage;
                     $endIndex = $startIndex + $productsPerPage;
 
@@ -76,7 +80,7 @@
 
                     foreach ($product as $p) {
 
-                        if (empty($category) || $p->getAttribute("category") == $category) {
+                        if ( empty($category) || $p->getAttribute("category") == $category) {
 
                             if ($currentIndex >= $startIndex && $shownCount < $productsPerPage) {
 
@@ -92,6 +96,7 @@
 
                 ?>
             </div>
+
             <!-- Pagination -->
             <nav aria-label="Page navigation" class="mt-4">
                 <ul class="pagination justify-content-center">
@@ -108,8 +113,8 @@
 
                         for ($i = 1; $i <= $totalPages; $i++) {
 
-                            $isActive = $i == $page ? 'active' : '';
-                            $queryString = "?page=$i" . (!empty($category) ? "&category=" . urlencode($category) : '');
+                            $isActive = $i == $page ? 'active' : ''; //highglights the active page number
+                            $queryString = "?page=$i" . (!empty($category) ? "&category=" . urlencode($category) : ''); // i
                             echo "<li class='page-item $isActive'><a class='page-link' href='$queryString'>$i</a></li>";
 
                         }
@@ -118,13 +123,21 @@
                 </ul>
             </nav>
         </div>
+
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        
         <script>
             $(document).ready(function() {
                 $('.add-to-cart-btn').on('click', function() {
                     var productId = $(this).data('id');
                     var productName = $(this).data('name');
                     var productPrice = $(this).data('price');
+                    var productQuantity = $(this).data('quantity');
+
+                    console.log("Product ID:", productId);  
+                    console.log("Product Name:", productName);
+                    console.log("Product Price:", productPrice);
+                    console.log("Product Quantity:", productQuantity);
 
                     $.ajax({
                         url: '../modals/add_to_cart_modal.php', 
@@ -132,7 +145,8 @@
                         data: {
                             id: productId,
                             name: productName,
-                            price: productPrice
+                            price: productPrice,
+                            quantity:productQuantity
                         },
                         success: function(response) {
                             $('body').append(response);
@@ -144,6 +158,7 @@
                 });
             });
         </script>
+
         <script src="../../assets/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>

@@ -10,6 +10,7 @@
 
     $productName = isset($_POST['name']) ? htmlspecialchars($_POST['name']) : 'Unknown Product';
     $productId = isset($_POST['id']) ? (int)$_POST['id'] : 0;
+    $productQuantity = isset($_POST['quantity']) ? htmlspecialchars($_POST['quantity']) : 'No Stock';
     $username = isset($_SESSION['client_username']) ? $_SESSION['client_username'] : '';
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['quantity'])) {
@@ -87,7 +88,19 @@
 
                 <div class="mb-3">
                     <label for="quantity" class="form-label">Quantity</label>
-                    <input type="number" class="form-control text-center" name="quantity" id="quantity" value="1" min="1" max="99" required />
+                    <?php 
+                        $xml = new DOMDocument();
+                        $xml->load("../../data/xml/products.xml");
+
+                        $root = $xml->getElementsByTagName("products")->item(0);
+                        $products = $xml->getElementsByTagName("product");
+
+                        foreach ($products as $product){
+                            $searchProductId = $product->getElementsByTagName("id")[0]->nodeValue;
+                            if ((int)$searchProductId === $productId) $maxQ = $product->getElementsByTagName("quantity")[0]->nodeValue;
+                        }
+                    ?>
+                    <input type="number" class="form-control text-center" name="quantity" id="quantity" value="1" min="1" max="<?php echo $maxQ?>" required />
                 </div>
 
                 <div class="d-flex justify-content-center gap-2">

@@ -29,7 +29,7 @@
                         onclick="this.closest('.custom-modal-overlay').remove();"></button>
                 <h5 class="mb-3 text-success">Added to Cart</h5>
                 <p><strong><?= $productName ?></strong> has been added to your cart.</p>
-                <a href="cart.php" class="btn btn-outline-primary btn-sm me-2">Go to Cart</a>
+                <a href="../client/cart.php" class="btn btn-outline-primary btn-sm me-2">Go to Cart</a>
                 <button type="button" class="btn btn-secondary btn-sm" onclick="window.location.href = '../client/main_menu.php';">Continue Shopping</button>
             </div>
         </div>
