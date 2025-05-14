@@ -10,7 +10,7 @@
 
     $productName = isset($_POST['name']) ? htmlspecialchars($_POST['name']) : 'Unknown Product';
     $productId = isset($_POST['id']) ? (int)$_POST['id'] : 0;
-    $username = isset($_SESSION['username']) ? $_SESSION['username'] : 'Lebron';
+    $username = isset($_SESSION['client_username']) ? $_SESSION['client_username'] : '';
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['quantity'])) {
         $quantity = (int) $_POST['quantity'];

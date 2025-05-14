@@ -19,7 +19,7 @@
                 $client = $result->fetch_assoc();
         
                 // password verification 
-                if ($password === $client['password']) {
+                if (password_verify($password, $client['password'])) {
                     $_SESSION['client_logged_in'] = true;
                     $_SESSION['client_username'] = $client['username'];
                     echo "<script>alert('Log in Successful');</script>";

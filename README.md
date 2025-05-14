@@ -1,7 +1,7 @@
-# 🛒 E-Commerce Website – Final Project (Web Systems and Technology 2)
+# 🛒 E-Commerce Website – Final Project (Web Systems and Technologies 2)
 
 ## 📚 Description
-This is the final project for **Web Systems and Technology 2**, developed by BSIT 3D-G2 students of May 2025.  
+This is the final project for **Web Systems and Technologies 2**, developed by BSIT 3D-G2 students of May 2025.  
 The system is a functional **E-commerce website** that utilizes **XML files as the primary database** for storing and retrieving product, order, and other system-related data, **excluding authentication**, which is handled through a separate mechanism for enhanced security.
 
 ## ⚙️ Features
@@ -17,6 +17,7 @@ The system is a functional **E-commerce website** that utilizes **XML files as t
 - PHP  
 - XML  
 - PHP Sessions (for authentication management)
+- PHPMailer
 - Captcha and E-mail verification
 
 ## 👥 Group Members
@@ -34,6 +35,7 @@ The system is a functional **E-commerce website** that utilizes **XML files as t
 **May 2025**
 
 ## 🏫 Course Info
-**Web Systems and Technology 2**  
+**Bulacan State University**
+**Web Systems and Technologies 2**  
 Bachelor of Science in Information Technology  
 **BSIT 3D-G2**

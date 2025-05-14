@@ -118,7 +118,11 @@
                     type: 'POST',
                     data: { otp_input: otp },
                     success: function (response) {
-                        $('#otpMessage').text(response).show();
+                        if (response.trim() === "OTP verified successfully!") {
+                            window.location.href = 'forgot_password.php'; // Redirect user
+                        } else {
+                            $('#otpMessage').text(response).show(); // Show error
+                        }
                     },
                     error: function () {
                         $('#otpMessage').text('Error verifying OTP. Please try again.').show();

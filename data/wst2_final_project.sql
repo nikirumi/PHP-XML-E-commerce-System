@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 11, 2025 at 01:29 PM
+-- Generation Time: May 14, 2025 at 02:24 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -47,10 +47,16 @@ INSERT INTO `admin` (`username`, `password`) VALUES
 
 CREATE TABLE `client` (
   `username` varchar(255) NOT NULL,
-  `password` varchar(255) NOT NULL,
-  `full_name` varchar(255) NOT NULL,
-  `email` text NOT NULL
+  `password` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `client`
+--
+
+INSERT INTO `client` (`username`, `password`) VALUES
+('Bronny', '1234'),
+('Lebron', '$2y$10$GH9OHWlCjAp7TzhYE2mpu.ndKQOjMrpZy2bxk30gQkBJT0/1J.zrG');
 
 --
 -- Indexes for dumped tables

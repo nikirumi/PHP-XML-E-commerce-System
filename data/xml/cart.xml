@@ -4,10 +4,20 @@
     <cart id="Lebron">
         <product>
             <id>1</id>
-            <quantity>6</quantity>
+            <quantity>7</quantity>
         </product>
         <product>
             <id>2</id>
+            <quantity>1</quantity>
+        </product>
+    </cart>
+    <cart id="Bronny">
+        <product>
+            <id>1</id>
+            <quantity>1</quantity>
+        </product>
+        <product>
+            <id>7</id>
             <quantity>1</quantity>
         </product>
     </cart>
