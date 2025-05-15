@@ -50,12 +50,14 @@
         <!-- Headers -->
             <div class="row fw-bold border-bottom pb-2">
                 <div class="col-md-2"></div>
+                
                 <div class="col-md-3">Product</div>
                 <div class="col-md-2 text-center">Price</div>
                 <div class="col-md-2 text-center">Quantity</div>
                 <div class="col-md-2 text-end">Subtotal</div>
                 
             </div>
+            <form action="checkout.php" method="get">
             <?php 
                 $productsXML = new DOMDocument();
                 $productsXML->load("../../data/xml/products.xml");
@@ -77,7 +79,10 @@
                                     $subtotal = $price * $quantity;
                                 
                                 echo '
-                                    <div class="row cart-item align-items-center">
+                                    <div class="row cart-item align-items-center mb-3">
+                                        <div class="col-md-1 text-center">
+                                            <input type="checkbox" class="form-check-input product-checkbox" name="selected[]" value="'.$productId.'">
+                                        </div>
                                         <div class="col-md-2">
                                             <img src="'.htmlspecialchars($imagePath).'" alt="'.htmlspecialchars($productName).'" class="img-fluid" style="max-height: 80px;">
                                         </div>
@@ -86,9 +91,9 @@
                                         <div class="col-md-2 text-center">
                                             <input type="number" class="form-control text-center quantity-input" value="'.$quantity.'" min="1" max="99" data-price="'.$price.'"  data-id="'.$productId.'">
                                         </div>
-                                        <div class="col-md-2 text-end subtotal">₱'.number_format($subtotal, 2).'</div>
+                                        <div class="col-md-1 text-end subtotal">₱'.number_format($subtotal, 2).'</div>
                                         <div class="col-md-1 text-end">
-                                            <button class="btn btn-danger btn-sm delete-btn" data-id="'.$productId.'">Delete</button>
+                                            <button class="btn btn-danger btn-sm delete-btn" type="button" data-id="'.$productId.'">Delete</button>
                                         </div>
                                     </div>';
                                     break;
@@ -101,7 +106,10 @@
             <!-- Total -->
             <div class="row justify-content-end mt-4">
                 <div class="col-md-4 text-end cart-total">
-                    Total: <span id="cart-total">₱500.00</span>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <strong>Cart Total: <span id="cart-total">₱500.00</span></strong>
+                        <a href="#" id="checkout-btn" class="btn btn-primary ms-3">Checkout</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -166,6 +174,29 @@
         });
 
         updateTotals(); // initial
+
+        document.getElementById('checkout-btn').addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const checkedBoxes = document.querySelectorAll('.product-checkbox:checked');
+            if (checkedBoxes.length === 0) {
+                alert('Please select at least one product to checkout.');
+                return;
+            }
+
+            const params = new URLSearchParams();
+
+            checkedBoxes.forEach(checkbox => {
+                const productId = checkbox.value;
+                const quantityInput = document.querySelector(`input.quantity-input[data-id="${productId}"]`);
+                const quantity = quantityInput ? quantityInput.value : 1;
+
+                params.append(`id[${productId}]`, quantity);
+            });
+
+            window.location.href = `checkout.php?${params.toString()}`;
+        });
+
     </script>
 
 </body>

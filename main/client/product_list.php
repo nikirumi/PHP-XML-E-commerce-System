@@ -59,7 +59,7 @@
                                 <p class="card-text">₱' . $price . '</p>
                                 <p class="card-text">' . $quantity . " left".'</p>
                                 <button class="btn btn-primary add-to-cart-btn" data-id="' . $p->getElementsByTagName("id")->item(0)->nodeValue . '" data-name="' . $name . '" data-price="' . $price . '">Add to Cart</button>
-                                <a href="#" class="btn btn-primary">Check Out</a>
+                                <a href="checkout.php?id[' . $p->getElementsByTagName("id")->item(0)->nodeValue . ']=1" class="btn btn-primary">Check Out</a>
                             </div>
                         </div>';
 
