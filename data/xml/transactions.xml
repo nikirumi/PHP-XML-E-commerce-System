@@ -24,4 +24,21 @@
         <total>0.05</total>
         <datetime>2025-05-15 13:36:44</datetime>
     </transaction>
+    <transaction id="T-00003">
+        <username>Bronny</username>
+        <product>
+            <id>1</id>
+            <quantity>10</quantity>
+            <price>150</price>
+        </product>
+        <product>
+            <id>7</id>
+            <quantity>2</quantity>
+            <price>149.99</price>
+        </product>
+        <address>1234 Main St., Bulacan, 1234, Philippines</address>
+        <method>Cash on Delivery</method>
+        <total>1799.98</total>
+        <datetime>2025-05-15 19:39:27</datetime>
+    </transaction>
 </transactions>

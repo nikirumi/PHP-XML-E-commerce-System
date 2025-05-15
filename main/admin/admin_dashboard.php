@@ -24,7 +24,8 @@
         ?>
         <a href = "manage_products.php">Manage Products</a><br>
         <a href = "../logout.php">Logout</a><br>
-        <a href = "admin_view_users.php">View Client Users</a>
+        <a href = "admin_view_users.php">View Client Users</a><br>
+        <a href = "admin_view_transactions.php">View User Transactions</a>
 
         <script src="assets/js/bootstrap.bundle.min.js"></script>
     </body>
