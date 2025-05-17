@@ -14,11 +14,8 @@
     <cart id="Bronny">
         <product>
             <id>1</id>
-            <quantity>10</quantity>
+            <quantity>46</quantity>
         </product>
-        <product>
-            <id>7</id>
-            <quantity>2</quantity>
-        </product>
+        
     </cart>
-</carts>
+<cart id="root"><product><id>1</id><quantity>14</quantity></product></cart></carts>

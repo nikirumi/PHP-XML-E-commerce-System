@@ -167,28 +167,32 @@ $conn->close();
     </form>
   </div>
 
-  <script>
-    $(document).ready(function () {
-      $('#forgotPasswordLink').on('click', function (e) {
-        e.preventDefault();
-
-        $.ajax({
-          url: '../modals/email_modal.php',
-          type: 'GET',
-          success: function (response) {
-            $('body').append(response);
-            $('#otpModal').modal('show');
-          },
-          error: function () {
-            alert('Error loading OTP form!');
-          }
-        });
-      });
-    });
-  </script>
-
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
+  <script>
+    
+    $(document).ready(function () {
+    $('#forgotPasswordLink').on('click', function (e) {
+      e.preventDefault();
+
+      $.ajax({
+        url: '../modals/email_modal.php',
+        type: 'GET',
+        success: function (response) {
+          if ($('#otpModal').length === 0) {
+            $('body').append(response);
+          }
+          const modalElement = document.getElementById('otpModal');
+          const modal = new bootstrap.Modal(modalElement);
+          modal.show();
+        },
+        error: function () {
+          alert('Error loading OTP form!');
+        }
+      });
+    });
+  });
+  </script>
 
 </body>
 </html>

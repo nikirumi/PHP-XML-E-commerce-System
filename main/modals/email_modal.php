@@ -13,6 +13,23 @@
     <link rel="stylesheet" href="../../assets/css/main.css">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     </head>
+    <style>
+        .modal {
+  z-index: 2000 !important;
+  display: block !important; /* only for testing */
+  opacity: 1 !important;
+  background: none;
+}
+
+.modal-backdrop {
+  z-index: 1500 !important;
+}
+
+.modal-content {
+  background-color: #1e1e1e; /* dark background for your theme */
+  color: #fff;
+}
+    </style>
     <body class="custom-modal-overlay">
 
     <!-- Email Modal -->

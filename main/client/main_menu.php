@@ -118,7 +118,7 @@
 								<!-- Cart -->
 								<?php
                                     // Current username for the cart
-                                    $currentUser = 'Lebron';
+                                    $currentUser = $_SESSION['client_username'];
 
                                     // Load XML files
                                     $cartXml = simplexml_load_file('../../data/xml/cart.xml');
@@ -193,7 +193,7 @@
                                                         </div>
                                                         <div class="product-body">
                                                             <h3 class="product-name"><a href="#"><?= htmlspecialchars($product['name']) ?></a></h3>
-                                                            <h4 class="product-price"><span class="qty"><?= $quantity ?>x</span>$<?= number_format($totalPrice, 2) ?></h4>
+                                                            <h4 class="product-price"><span class="qty"><?= $quantity ?>x</span>₱<?= number_format($totalPrice, 2) ?></h4>
                                                         </div>
                                                         <button class="delete"><i class="fa fa-close"></i></button>
                                                     </div>
@@ -205,11 +205,10 @@
                                             </div>
                                             <div class="cart-summary">
                                                 <small><?= $totalItems ?> Item(s) selected</small>
-                                                <h5>SUBTOTAL: $<?= number_format($subtotal, 2) ?></h5>
+                                                <h5>SUBTOTAL: ₱<?= number_format($subtotal, 2) ?></h5>
                                             </div>
                                             <div class="cart-btns">
-                                                <a href="#">View Cart</a>
-                                                <a href="#">Checkout  <i class="fa fa-arrow-circle-right"></i></a>
+                                                <a href="cart.php" style="width:100%;">View Cart</a>
                                             </div>
                                         </div>
                                     </div>
@@ -251,11 +250,11 @@
 				<div id="responsive-nav">
 					<!-- NAV -->
 					<ul class="main-nav nav navbar-nav">
-						<li class="active"><a href="#">Home</a></li>
-                        <li><a href="#">About us</a></li>
-                        <li><a href="#">Products</a></li>
-						<li><a href="#">Cart</a></li>
-						<li><a href="#">My Account</a></li>
+						<li class="active"><a href="main_menu.php">Home</a></li>
+                        <li><a href="about_us.php">About us</a></li>
+                        <li><a href="product_list.php">Products</a></li>
+						<li><a href="cart.php">Cart</a></li>
+						<li><a href="my_account.php">My Account</a></li>
 					</ul>
 					<!-- /NAV -->
 				</div>
@@ -265,84 +264,64 @@
 		</nav>
 		<!-- /NAVIGATION -->
 
-		<!-- BREADCRUMB -->
-		<div id="breadcrumb" class="section">
+        <!-- SECTION -->
+		<div class="section">
 			<!-- container -->
 			<div class="container">
 				<!-- row -->
 				<div class="row">
+					<!-- section title -->
 					<div class="col-md-12">
-						<h3 class="breadcrumb-header">HOME</h3>
-						<ul class="breadcrumb-tree">
-							<li><a href="#">Home</a></li>
-							<li class="active">Blank</li>
-						</ul>
+						<div class="section-title">
+							<h3 class="title">Shop by Category</h3>
+						</div>
 					</div>
+					<!-- /section title -->
+
+					<!-- Categories slider -->
+					<div class="col-md-12">
+						<div class="row">
+							<div class="products-tabs">
+								<!-- tab -->
+								<div id="tab-category" class="tab-pane active">
+									<div class="products-slick" data-nav="#slick-nav-category">
+										<?php
+											
+											foreach ($categories as $c) {
+												$encodedCategory = urlencode($c);
+												echo "
+													<div class='product'>
+														<div class='product-img'>
+															<img src='../../assets/images/alden.png' alt=''>
+														</div>
+														<div class='product-body text-center'>
+															<h3 class='product-name'>
+																<a href='product_list.php?category={$encodedCategory}'>" . htmlspecialchars($c) . "</a>
+															</h3>
+														</div>
+														<div class='add-to-cart'>
+															<a href='product_list.php?category={$encodedCategory}' class='add-to-cart-btn'>
+																<i class='fa fa-search'></i> View Products
+															</a>
+														</div>
+													</div>
+												";
+											}
+										?>
+									</div>
+									<div id="slick-nav-category" class="products-slick-nav"></div>
+								</div>
+								<!-- /tab -->
+							</div>
+						</div>
+					</div>
+					<!-- /Categories slider -->
 				</div>
 				<!-- /row -->
 			</div>
 			<!-- /container -->
 		</div>
-		<!-- /BREADCRUMB -->
-
-        <!-- SECTION -->
-<div class="section">
-    <!-- container -->
-    <div class="container">
-        <!-- row -->
-        <div class="row">
-            <!-- section title -->
-            <div class="col-md-12">
-                <div class="section-title">
-                    <h3 class="title">Shop by Category</h3>
-                </div>
-            </div>
-            <!-- /section title -->
-
-            <!-- Categories slider -->
-            <div class="col-md-12">
-                <div class="row">
-                    <div class="products-tabs">
-                        <!-- tab -->
-                        <div id="tab-category" class="tab-pane active">
-                            <div class="products-slick" data-nav="#slick-nav-category">
-                                <?php
-                                    
-                                    foreach ($categories as $c) {
-                                        $encodedCategory = urlencode($c);
-                                        echo "
-                                            <div class='product'>
-                                                <div class='product-img'>
-                                                    <img src='../../assets/images/alden.png' alt=''>
-                                                </div>
-                                                <div class='product-body text-center'>
-                                                    <h3 class='product-name'>
-                                                        <a href='product_list.php?category={$encodedCategory}'>" . htmlspecialchars($c) . "</a>
-                                                    </h3>
-                                                </div>
-                                                <div class='add-to-cart'>
-                                                    <a href='product_list.php?category={$encodedCategory}' class='add-to-cart-btn'>
-                                                        <i class='fa fa-search'></i> View Products
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        ";
-                                    }
-                                ?>
-                            </div>
-                            <div id="slick-nav-category" class="products-slick-nav"></div>
-                        </div>
-                        <!-- /tab -->
-                    </div>
-                </div>
-            </div>
-            <!-- /Categories slider -->
-        </div>
-        <!-- /row -->
-    </div>
-    <!-- /container -->
-</div>
-<!-- /SECTION -->
+		<!-- /SECTION -->
 
 
 		<!-- SECTION -->
@@ -369,7 +348,7 @@
 						<div class="col-md-3 col-xs-6">
 							<div class="footer">
 								<h3 class="footer-title">About Us</h3>
-								<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut.</p>
+								<p>Your go-to online marketplace for the best deals.</p>
 								<ul class="footer-links">
 									<li><a href="#"><i class="fa fa-map-marker"></i>Guinhawa, Malolos, Bulacan</a></li>
 									<li><a href="#"><i class="fa fa-phone"></i>+63 939 012 6794</a></li>
@@ -379,17 +358,15 @@
 						</div>
 
 						<div class="col-md-3 col-xs-6">
-							<div class="footer">
-								<h3 class="footer-title">Categories</h3>
-								<ul class="footer-links">
-									<li><a href="#">Hot deals</a></li>
-									<li><a href="#">Laptops</a></li>
-									<li><a href="#">Smartphones</a></li>
-									<li><a href="#">Cameras</a></li>
-									<li><a href="#">Accessories</a></li>
-								</ul>
-							</div>
-						</div>
+                            <div class="footer">
+                                <h3 class="footer-title">Categories</h3>
+                                <ul class="footer-links">
+                                    <?php foreach ($categories as $cat): ?>
+                                        <li><a href="#"><?= htmlspecialchars($cat) ?></a></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                        </div>
 
 						<div class="clearfix visible-xs"></div>
 
@@ -410,11 +387,9 @@
 							<div class="footer">
 								<h3 class="footer-title">Service</h3>
 								<ul class="footer-links">
-									<li><a href="#">My Account</a></li>
-									<li><a href="#">View Cart</a></li>
-									<li><a href="#">Wishlist</a></li>
-									<li><a href="#">Track My Order</a></li>
-									<li><a href="#">Help</a></li>
+									<li><a href="my_account.php">My Account</a></li>
+									<li><a href="cart.php">View Cart</a></li>
+                                    <li><a href="logout.php">Logout</a></li>
 								</ul>
 							</div>
 						</div>
