@@ -1,103 +1,148 @@
-<?php
-
-    include ("../conn.php");
-    session_start();
-
-    if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
-        header('Location: admin_login.php');
-        exit();
-    }
-
-    if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
-        $uploadDir = "../../assets/images/";
-        $uploadedFile = $_FILES['img'];
-
-        if ($uploadedFile['error'] === UPLOAD_ERR_OK) {
-            $filename = basename($uploadedFile['name']);
-            $targetPath = $uploadDir . $filename;
-            $relativePath = '../../assets/images/' . $filename;
-
-            if (move_uploaded_file($uploadedFile['tmp_name'], $targetPath)) {
-
-                $xml = new DOMDocument();
-                $xml->load("../../data/xml/products.xml");
-                $xml->formatOutput = true;
-
-                $products = $xml->getElementsByTagName("products")->item(0);
-                if (!$products) {
-                    $products = $xml->createElement("products");
-                    $xml->appendChild($products);
-                }
-
-                $id = $_POST["id"];
-                $name = $_POST["name"];
-                $description = $_POST["description"];
-                $price = $_POST["price"];
-                $quantity = $_POST["quantity"];
-                $tags = $_POST["tags"];
-                $category = $_POST["category"];
-
-                $product = $xml->createElement("product");
-                $product->setAttribute("category", $category);
-
-                $product->appendChild($xml->createElement("id", $id));
-                $product->appendChild($xml->createElement("img", $relativePath));
-                $product->appendChild($xml->createElement("name", $name));
-                $product->appendChild($xml->createElement("description", $description));
-                $product->appendChild($xml->createElement("price", $price));
-                $product->appendChild($xml->createElement("quantity", $quantity));
-                $product->appendChild($xml->createElement("tags", $tags));
-
-                $products->appendChild($product);
-                $xml->save("../../data/xml/products.xml");
-
-                echo "Product added successfully!<br>";
-                echo "<a href='manage_products.php'>View Product List</a><br>";
-                echo "<a href='admin_dashboard.php'>Home</a><br><br>";
-            }
-        }
-    }
-
-?>
-
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Add Product</title>
-        <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
-    </head>
-    <body>
-        <h2>Add Product</h2>
-        <form action="add_product.php" method="post" enctype="multipart/form-data">
-            <label for="id">Product ID:</label><br>
-            <input type="text" name="id" id="id" required><br><br>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add Product - BuyBuzz Admin</title>
+  <link rel="stylesheet" href="../../assets/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 
-            <label for="img">Upload Image:</label><br>
-            <input type="file" name="img" id="img" accept="image/*" required><br><br>
+  <style>
+    body {
+      background-color: #f0f2f5;
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
 
-            <label for="name">Name:</label><br>
-            <input type="text" name="name" id="name" required><br><br>
+    .main-content {
+      padding: 40px 60px;
+      background-color: #fff;
+      margin: 30px auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      max-width: 700px;
+    }
 
-            <label for="description">Description:</label><br>
-            <textarea name="description" id="description" rows="4" cols="50"></textarea><br><br>
+    h2 {
+      color: #000;
+      font-weight: 700;
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
 
-            <label for="price">Price:</label><br>
-            <input type="number" name="price" id="price" step="0.01" required><br><br>
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
 
-            <label for="quantity">Quantity:</label><br>
-            <input type="number" name="quantity" id="quantity" required><br><br>
+    .form-control {
+      border-radius: 6px;
+    }
 
-            <label for="tags">Tags (comma-separated):</label><br>
-            <input type="text" name="tags" id="tags"><br><br>
+    .btn-primary {
+      background-color: #0c3c78;
+      border: none;
+      font-weight: 600;
+    }
 
-            <label for="category">Category:</label><br>
-            <input type="text" name="category" id="category" required><br><br>
+    .btn-primary:hover {
+      background-color: #0a305f;
+    }
 
-            <input type="submit" value="Add Product">
-        </form>
-        <script src="assets/js/bootstrap.bundle.min.js"></script>
-    </body>
+    .top-links {
+      margin-bottom: 25px;
+    }
+
+    .top-links a {
+      display: inline-block;
+      margin-right: 16px;
+      color: #0c3c78;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .top-links a:hover {
+      text-decoration: underline;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .row .col-md-6 {
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-content">
+    <h2>Add New Product</h2>
+
+    <div class="top-links">
+      <a href="admin_dashboard.php">← Back to Dashboard</a>
+      <a href="manage_products.php">← View Product List</a>
+    </div>
+
+    <form action="add_product.php" method="post" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="id">Product ID</label>
+        <input type="text" class="form-control" name="id" id="id" required />
+      </div>
+
+      <div class="form-group">
+        <label for="img">Upload Image</label>
+        <input type="file" class="form-control-file" name="img" id="img" accept="image/*" required />
+      </div>
+
+      <div class="form-group">
+        <label for="name">Product Name</label>
+        <input type="text" class="form-control" name="name" id="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea class="form-control" name="description" id="description" rows="4"></textarea>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <label for="price">Price</label>
+          <input type="number" step="0.01" class="form-control" name="price" id="price" required />
+        </div>
+        <div class="col-md-6">
+          <label for="quantity">Quantity</label>
+          <input type="number" class="form-control" name="quantity" id="quantity" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="tags">Tags (comma-separated)</label>
+        <input type="text" class="form-control" name="tags" id="tags" />
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <input type="text" class="form-control" name="category" id="category" required />
+      </div>
+
+      <div class="text-end">
+        <input type="submit" class="btn btn-primary px-4" value="Add Product" />
+      </div>
+    </form>
+  </div>
+
+  <script src="../../assets/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>

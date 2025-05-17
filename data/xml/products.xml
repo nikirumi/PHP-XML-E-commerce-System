@@ -9,16 +9,8 @@
         <quantity>69</quantity>
         <tags>Basketball</tags>
     </product>
-    
-    <product category="Shoes">
-        <id>2</id>
-        <img>../../assets/images/cc logo.jpg</img>
-        <name>Code Chronyxx</name>
-        <description>asdasd</description>
-        <price>0.05</price>
-        <quantity>5</quantity>
-        <tags>adasdasd</tags>
-    </product>
+
+    <product category="Shoes"><id>2</id><img>../../assets/images/cc logo.jpg</img><name>Code Chronyxx</name><description>WOOOWW</description><price>0.05</price><quantity>5</quantity><tags>adasdasd</tags></product>
 
     <product category="Electronics">
         <id>7</id>
@@ -60,7 +52,7 @@
         <tags>lamp,home,study,led</tags>
     </product>
 
-      <product category="Shoes">
+    <product category="Shoes">
         <id>11</id>
         <img>../../assets/images/airmax-red.jpg</img>
         <name>AirMax Red</name>
@@ -119,5 +111,6 @@
         <quantity>18</quantity>
         <tags>reebok,training,gym</tags>
     </product>
+
     
 </products>

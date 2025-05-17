@@ -16,7 +16,7 @@
             {
                 $root->removeChild($user);
                 $xml->save("../../data/xml/users.xml");
-                echo "Record saved!! <a href='admin_view_users.php'>Back</a>  <br>";
+                echo "<script>alert('User deleted successfully!'); window.location.href='admin_view_users.php';</script>";
             }
         }
     }

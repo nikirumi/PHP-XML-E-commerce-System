@@ -30,7 +30,7 @@
 
         if ($productDeleted) {
             $xml->save("../../data/xml/products.xml");
-            echo "Product Deleted Successfully!";
+            echo "<script>alert('Product deleted successfully!'); window.location.href='manage_products.php';</script>";
         } 
         else {
             echo "Product not found!";
@@ -38,8 +38,4 @@
     } else {
         echo "No ID specified!";
     }
-
-    echo "<br><a href='manage_products.php'>View Product List</a><br>";
-    echo "<a href='admin_dashboard.php'>Home</a><br>";
-    
 ?>
