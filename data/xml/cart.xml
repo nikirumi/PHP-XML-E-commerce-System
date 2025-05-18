@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <carts>
-    <!-- ID is yung username ng CLIENT/USER -->
-    <cart id="Lebron">
-        <product>
-            <id>1</id>
-            <quantity>7</quantity>
-        </product>
-        <product>
-            <id>2</id>
-            <quantity>1</quantity>
-        </product>
-    </cart>
-    <cart id="Bronny">
-        <product>
-            <id>1</id>
-            <quantity>46</quantity>
-        </product>
-        
-    </cart>
-<cart id="root"><product><id>1</id><quantity>14</quantity></product></cart></carts>
+  <!-- ID is yung username ng CLIENT/USER -->
+  <cart id="Lebron">
+    <product>
+      <id>1</id>
+      <quantity>7</quantity>
+    </product>
+    <product>
+      <id>2</id>
+      <quantity>1</quantity>
+    </product>
+  </cart>
+  <cart id="Bronny">
+    <product>
+      <id>1</id>
+      <quantity>46</quantity>
+    </product>
+  </cart>
+  <cart id="Joybooy"/>
+</carts>

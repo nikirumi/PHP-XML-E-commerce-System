@@ -1,18 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <users>
-    <user id = "Lebron">
-        <fname>Lebron James</fname>
-        <mname>Macalinao</mname>
-        <lname>Santos</lname>
-        <email>velascoivanjethro@gmail.com</email>
-        <address>Miami, Bulacan</address>
-    </user>
-
-    <user id = "Bronny">
-        <fname>Lebron James</fname>
-        <mname>Macalinao</mname>
-        <lname>Santos</lname>
-        <email>nathangelo21@gmail.com</email>
-        <address>Miami, Bulacan</address>
-    </user>
+  <user id="Lebron">
+    <fname>Lebron James</fname>
+    <mname>Macalinao</mname>
+    <lname>Santos</lname>
+    <email>velascoivanjethro@gmail.com</email>
+    <address>Miami, Bulacan</address>
+  </user>
+  <user id="Bronny">
+    <fname>Lebron James</fname>
+    <mname>Macalinao</mname>
+    <lname>Santos</lname>
+    <email>nathangelo21@gmail.com</email>
+    <address>Miami, Bulacan</address>
+  </user>
+  <user id="Joybooy">
+    <fname>Nathan</fname>
+    <mname>Monteon</mname>
+    <lname>Gatchalian</lname>
+    <email>sp00dermaan12@gmail.com</email>
+    <address>Balagtas</address>
+  </user>
 </users>

@@ -106,6 +106,72 @@
     $transactionsRoot->appendChild($transaction);
     $xml->save($xmlFile);
 
+//remove product sa cart pag nagcheckout
+$cartsFile = "../../data/xml/cart.xml";
+$cartsXML = new DOMDocument();
+$cartsXML->preserveWhiteSpace = false;
+$cartsXML->formatOutput = true;
+$cartsXML->load($cartsFile);
+
+$carts = $cartsXML->getElementsByTagName("cart");
+
+foreach ($carts as $cart) {
+    $cartUsername = $cart->getAttribute("id");
+
+    if ($cartUsername === $username) {
+        $productNodes = [];
+        foreach ($cart->childNodes as $child) {
+            if ($child instanceof DOMElement && $child->nodeName === "product") {
+                $productNodes[] = $child;
+            }
+        }
+
+        foreach ($productNodes as $productNode) {
+            $prodIdNode = $productNode->getElementsByTagName("id")->item(0);
+            if ($prodIdNode) {
+                $prodId = $prodIdNode->nodeValue;
+                if (isset($selectedProducts[$prodId])) {
+                    $cart->removeChild($productNode);
+                }
+            }
+        }
+
+        
+    }
+}
+
+$cartsXML->save($cartsFile);
+
+
+//update quantity pagnagcheckout
+$productsFile = "../../data/xml/products.xml";
+$productsXML = new DOMDocument();
+$productsXML->preserveWhiteSpace = false;
+$productsXML->formatOutput = true;
+$productsXML->load($productsFile);
+
+$productNodes = $productsXML->getElementsByTagName("product");
+
+foreach ($productNodes as $productNode) {
+    $idNode = $productNode->getElementsByTagName("id")->item(0);
+    $quantityNode = $productNode->getElementsByTagName("quantity")->item(0);
+
+    if ($idNode && $quantityNode) {
+        $productId = $idNode->nodeValue;
+        if (isset($selectedProducts[$productId])) {
+            $currentQty = (int)$quantityNode->nodeValue;
+            $purchasedQty = (int)$selectedProducts[$productId];
+
+            $newQty = max(0, $currentQty - $purchasedQty);
+            $quantityNode->nodeValue = $newQty;
+        }
+    }
+}
+
+// Save updated products XML
+$productsXML->save($productsFile);
+
+
     header("Location: checkout_success.php");
     exit;
 ?>
