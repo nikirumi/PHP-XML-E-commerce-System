@@ -139,7 +139,7 @@
 						<li><a href="#"><i class="fa fa-map-marker"></i> Guinhawa, Malolos, Bulacan</a></li>
 					</ul>
 					<ul class="header-links pull-right">
-						<li><a href="#"><i class="fa fa-user-o"></i> My Account</a></li>
+						<li><a href="my_account.php"><i class="fa fa-user-o"></i> <?php echo $_SESSION['client_username']; ?></a></li>
 					</ul>
 				</div>
 			</div>
@@ -293,6 +293,18 @@
                                             </div>
                                         </div>
                                     </div>
+									<div class="logout">
+										<a href="logout.php" class="dropdown-toggle" onclick="return confirmLogout();">
+											<i class="fa fa-sign-out"></i> Logout
+										</a>
+									</div>
+
+									<script>
+									function confirmLogout() {
+										return confirm("Are you sure you want to logout?");
+									}
+									</script>
+									
 
                                     <script>
                                     // Update cart quantity badge dynamically
