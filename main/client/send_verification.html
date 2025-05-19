@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sending Verification Email...</title>
+  <script type="module">
+    // Import Firebase functions from CDN
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAbBlqf0wYrMUoC02LOHg3TELl1a12qHe4",
+      authDomain: "buybuzz-ecommerce-system.firebaseapp.com",
+      projectId: "buybuzz-ecommerce-system",
+      storageBucket: "buybuzz-ecommerce-system.appspot.com",
+      messagingSenderId: "108903807704",
+      appId: "1:108903807704:web:cb5f5c4052b97e9a5075ad"
+    };
+
+    
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const email = localStorage.getItem("emailForVerify");
+    const pass = localStorage.getItem("passForVerify");
+
+    createUserWithEmailAndPassword(auth, email, pass)
+      .then((userCredential) => {
+        const user = userCredential.user;
+        return sendEmailVerification(user);
+      })
+      .then(() => {
+        alert("📩 A verification email has been sent! Please check your inbox.");
+        localStorage.removeItem("emailForVerify");
+        localStorage.removeItem("passForVerify");
+        
+        // Redirect to mark_verified.php with email
+        window.location.href = "mark_verified.php?username=" + encodeURIComponent(localStorage.getItem("usernameForVerify"));
+        })
+
+      .catch((error) => {
+        console.error(error);
+        alert("❌ Firebase error: " + error.message);
+        window.location.href = "client_login.php";
+      });
+  </script>
+</head>
+<body style="background:#121212; color:white; text-align:center; padding-top:100px; font-family:sans-serif;">
+  Sending verification email...
+</body>
+</html>

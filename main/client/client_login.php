@@ -38,21 +38,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($result->num_rows > 0) {
             $client = $result->fetch_assoc();
+
             if (password_verify($password, $client['password'])) {
-                $_SESSION['client_logged_in'] = true;
-                $_SESSION['client_username'] = $client['username'];
-                echo "<script>alert('Log in Successful');</script>";
-                echo "<script>window.location.href='main_menu.php';</script>";
-                exit();
+
+                // Check if email is verified
+                if ($client['verified'] == 1) {
+                    $_SESSION['client_logged_in'] = true;
+                    $_SESSION['client_username'] = $client['username'];
+                    echo "<script>alert('Log in Successful');</script>";
+                    echo "<script>window.location.href='main_menu.php';</script>";
+                    exit();
+                } else {
+                    // Email not verified yet
+                    echo "<script>alert('❌ Please verify your email before logging in.');</script>";
+                    echo "<script>window.location.href='client_login.php';</script>";
+                    exit();
+                }
+
             } else {
                 echo "<script>alert('Username/Password is Incorrect');</script>";
                 echo "<script>window.location.href='client_login.php';</script>";
                 exit();
             }
-        } else {
-            echo "<script>alert('Username/Password is Incorrect');</script>";
-            echo "<script>window.location.href='client_login.php';</script>";
-            exit();
         }
     }
 }

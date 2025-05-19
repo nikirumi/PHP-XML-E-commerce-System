@@ -18,6 +18,30 @@ $carts = $cartxml->getElementsByTagName("cart");
 $root = $xml->getElementsByTagName("users")[0];
 
 if (isset($_POST["register"])) {
+
+  // Check if the CAPTCHA response exists
+        $recaptcha_response = $_POST['g-recaptcha-response'] ?? '';
+
+        if (empty($recaptcha_response)) {
+            echo "<script>alert('Please complete the CAPTCHA.');</script>";
+            echo "<script>window.location.href='client_login.php';</script>";
+            exit();
+        }
+
+        // Verify the captcha response from Google
+        $recaptcha_secret = '6LdT-D0rAAAAAOMIZ3aLwBOeDfZTVEfp8luYgq8g'; // Replace with your secret key
+        $verify_response = file_get_contents(
+            "https://www.google.com/recaptcha/api/siteverify?secret={$recaptcha_secret}&response={$recaptcha_response}"
+        );
+        $response_data = json_decode($verify_response);
+
+        if (!$response_data->success) {
+            echo "<script>alert('CAPTCHA verification failed. Please try again.');</script>";
+            echo "<script>window.location.href='client_login.php';</script>";
+            exit();
+        }
+
+
     $fname = trim($_POST["fname"]);
     $mname = trim($_POST["mname"]);
     $lname = trim($_POST["lname"]);
@@ -61,10 +85,19 @@ if (isset($_POST["register"])) {
     $hashedPass = password_hash($pass1, PASSWORD_DEFAULT);
     $stmt = $conn->prepare("INSERT INTO client (username, password) VALUES (?, ?)");
     $stmt->bind_param("ss", $username, $hashedPass);
+
     $stmt->execute();
     $stmt->close();
 
-    echo "<script>alert('✅ Registration successful!'); window.location.href='client_login.php';</script>";
+    echo "<script>
+    alert('✅ Registration successful! A verification email will now be sent.');
+    localStorage.setItem('emailForVerify', '$email');
+    localStorage.setItem('passForVerify', '$pass1');
+    localStorage.setItem('usernameForVerify', '$username');
+    window.location.href = 'send_verification.html';
+  </script>";
+
+
 }
 ?>
 
@@ -77,6 +110,11 @@ if (isset($_POST["register"])) {
   <link rel="stylesheet" href="../../assets/css/bootstrap.min.css" />
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="../../assets/js/bootstrap.bundle.min.js"></script>
+
+<!-- Firebase Core and Auth SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+
   <style>
     body {
       background-color: #121212;
@@ -144,6 +182,11 @@ if (isset($_POST["register"])) {
     .links a:hover {
       text-decoration: underline;
     }
+
+    .g-recaptcha {
+        margin: 20px 0;
+        width: 100%; /* 20px top and bottom margin */
+    }
   </style>
 </head>
 <body>
@@ -161,11 +204,29 @@ if (isset($_POST["register"])) {
       <input type="password" class="form-control" name="pass1" placeholder="Password" required>
       <input type="password" class="form-control" name="pass2" placeholder="Re-type Password" required>
 
+      <div class="g-recaptcha" data-sitekey="6LdT-D0rAAAAANCj-vK_jBLSGBDG4a4Sz-RP8TFE" style="margin: 20px 0;"></div>
+
       <button type="submit" name="register" class="btn btn-register">Register</button>
       <div class="links">
         <a href="client_login.php">Already have an account? Login here</a>
       </div>
     </form>
   </div>
+
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+  <script>
+    document.querySelector("form").addEventListener("submit", function(e) {
+      const email = document.querySelector('input[name="email"]').value;
+      const password = document.querySelector('input[name="pass1"]').value;
+      
+      // This only sends Firebase email verification
+      sendVerification(email, password);
+
+      // Allow form to continue PHP submission after JS sends email
+    });
+  </script>
+
+
 </body>
 </html>
