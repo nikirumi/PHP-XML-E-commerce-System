@@ -578,6 +578,30 @@
             window.location.href = `checkout.php?${params.toString()}`;
         });
 
+        document.addEventListener('DOMContentLoaded', function() {
+        const selectAllCheckbox = document.getElementById('select-all');
+        const productCheckboxes = document.querySelectorAll('.product-checkbox');
+
+        selectAllCheckbox.addEventListener('change', function() {
+            productCheckboxes.forEach(checkbox => {
+            checkbox.checked = selectAllCheckbox.checked;
+            });
+        });
+
+        // Optional: if you want the "select all" checkbox to uncheck when any product checkbox is unchecked
+        productCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+            if (!this.checked) {
+                selectAllCheckbox.checked = false;
+            } else {
+                // If all checkboxes are checked, also check the select-all
+                const allChecked = Array.from(productCheckboxes).every(cb => cb.checked);
+                selectAllCheckbox.checked = allChecked;
+            }
+            });
+        });
+        });
+
     </script>
 
 	</body>

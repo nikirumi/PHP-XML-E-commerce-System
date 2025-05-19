@@ -2,26 +2,27 @@
 <products>
   <product category="Shoes">
     <id>1</id>
-    <img>../../assets/images/sample.jpg</img>
-    <name>Lebron White</name>
-    <description>Nike shoes</description>
-    <price>150.00</price>
-    <quantity>69</quantity>
-    <tags>Basketball</tags>
+    <img>../../assets/images/jordan_black_red.png</img>
+    <name>Air Jordan Retro 1</name>
+    <description>Classic black and red Air Jordan sneakers for street and sport.</description>
+    <price>199.99</price>
+    <quantity>34</quantity>
+    <tags>jordan, basketball, retro</tags>
   </product>
+
   <product category="Shoes">
     <id>2</id>
-    <img>../../assets/images/cc logo.jpg</img>
-    <name>Code Chronyxx</name>
-    <description>WOOOWW</description>
-    <price>0.05</price>
-    <quantity>5</quantity>
-    <tags>adasdasd</tags>
+    <img>../../assets/images/adidas_ultraboost.png</img>
+    <name>Adidas Ultraboost 22</name>
+    <description>Comfort-driven running shoes built with Boost technology.</description>
+    <price>180.00</price>
+    <quantity>21</quantity>
+    <tags>running, adidas, ultraboost</tags>
   </product>
   <product category="Electronics">
     <id>7</id>
-    <img>../../assets/images/alden.png</img>
-    <name>SmartWatch X</name>
+    <img>../../assets/images/apple_watch_10.png</img>
+    <name>Apple Watch Series 10</name>
     <description>Advanced fitness tracker with heart rate monitoring and GPS.</description>
     <price>149.99</price>
     <quantity>550</quantity>
@@ -29,7 +30,7 @@
   </product>
   <product category="Clothing">
     <id>8</id>
-    <img>../../assets/images/hoodie-pro.jpg</img>
+    <img>../../assets/images/hoodie-pro.png</img>
     <name>Hoodie Pro</name>
     <description>Warm and breathable hoodie for all-season comfort.</description>
     <price>45.00</price>
@@ -38,7 +39,7 @@
   </product>
   <product category="Accessories">
     <id>9</id>
-    <img>../../assets/images/leather-wallet.jpg</img>
+    <img>../../assets/images/leather-wallet.png</img>
     <name>Classic Leather Wallet</name>
     <description>Minimalist wallet made from premium genuine leather.</description>
     <price>30.00</price>
@@ -47,7 +48,7 @@
   </product>
   <product category="Home">
     <id>10</id>
-    <img>../../assets/images/led-lamp.jpg</img>
+    <img>../../assets/images/led-lamp.png</img>
     <name>LED Study Lamp</name>
     <description>Energy-saving LED lamp with adjustable brightness.</description>
     <price>22.50</price>
@@ -56,7 +57,7 @@
   </product>
   <product category="Shoes">
     <id>11</id>
-    <img>../../assets/images/airmax-red.jpg</img>
+    <img>../../assets/images/airmax-red.png</img>
     <name>AirMax Red</name>
     <description>Stylish red Nike AirMax for everyday wear.</description>
     <price>180.00</price>
@@ -65,7 +66,7 @@
   </product>
   <product category="Shoes">
     <id>12</id>
-    <img>../../assets/images/adidas-ultraboost.jpg</img>
+    <img>../../assets/images/adidas-ultraboost.png</img>
     <name>Adidas Ultraboost</name>
     <description>High-performance shoes with responsive cushioning.</description>
     <price>200.00</price>
@@ -74,7 +75,7 @@
   </product>
   <product category="Shoes">
     <id>13</id>
-    <img>../../assets/images/vans-classic.jpg</img>
+    <img>../../assets/images/vans-classic.png</img>
     <name>Vans Classic</name>
     <description>Timeless black Vans with white stripes.</description>
     <price>65.00</price>
@@ -83,7 +84,7 @@
   </product>
   <product category="Shoes">
     <id>14</id>
-    <img>../../assets/images/converse-allstar.jpg</img>
+    <img>../../assets/images/converse-allstar.png</img>
     <name>Converse All-Star</name>
     <description>Classic Converse high-top in black and white.</description>
     <price>55.00</price>
@@ -92,7 +93,7 @@
   </product>
   <product category="Shoes">
     <id>15</id>
-    <img>../../assets/images/puma-runner.jpg</img>
+    <img>../../assets/images/puma-runner.png</img>
     <name>Puma Runner</name>
     <description>Lightweight trainers designed for long-distance comfort.</description>
     <price>75.00</price>
@@ -101,11 +102,289 @@
   </product>
   <product category="Shoes">
     <id>16</id>
-    <img>../../assets/images/reebok-flex.jpg</img>
+    <img>../../assets/images/reebok-flex.png</img>
     <name>Reebok Flex</name>
     <description>Durable and flexible shoes for gym and training.</description>
     <price>85.00</price>
     <quantity>18</quantity>
     <tags>reebok,training,gym</tags>
   </product>
+    <product category="Shoes">
+    <id>17</id>
+    <img>../../assets/images/newbalance-574.png</img>
+    <name>New Balance 574</name>
+    <description>Retro-style sneakers that blend comfort and heritage design.</description>
+    <price>90.00</price>
+    <quantity>28</quantity>
+    <tags>new balance,retro,casual</tags>
+  </product>
+
+  <product category="Shoes">
+    <id>18</id>
+    <img>../../assets/images/asics-gel.png</img>
+    <name>ASICS Gel-Kayano 28</name>
+    <description>Stability running shoes with advanced gel cushioning system.</description>
+    <price>130.00</price>
+    <quantity>19</quantity>
+    <tags>asics,running,gel</tags>
+  </product>
+    <product category="Electronics">
+    <id>19</id>
+    <img>../../assets/images/earbuds-pro.png</img>
+    <name>EarBuds Pro</name>
+    <description>Wireless earbuds with noise cancellation and touch controls.</description>
+    <price>99.99</price>
+    <quantity>120</quantity>
+    <tags>earbuds,wireless,audio</tags>
+  </product>
+
+  <product category="Electronics">
+    <id>20</id>
+    <img>../../assets/images/bluetooth-speaker.png</img>
+    <name>Bluetooth Speaker X</name>
+    <description>Portable Bluetooth speaker with deep bass and long battery life.</description>
+    <price>45.00</price>
+    <quantity>60</quantity>
+    <tags>speaker,portable,bluetooth</tags>
+  </product>
+
+  <product category="Electronics">
+    <id>21</id>
+    <img>../../assets/images/4k-tv.png</img>
+    <name>UltraView 4K TV</name>
+    <description>Smart 55-inch Ultra HD 4K television with HDR and streaming apps.</description>
+    <price>499.99</price>
+    <quantity>15</quantity>
+    <tags>tv,4k,smart,hdr</tags>
+  </product>
+
+  <product category="Electronics">
+    <id>22</id>
+    <img>../../assets/images/laptop-slim.png</img>
+    <name>Laptop SlimBook 14</name>
+    <description>Lightweight 14-inch laptop with Intel i7 processor and SSD storage.</description>
+    <price>850.00</price>
+    <quantity>12</quantity>
+    <tags>laptop,intel,ssd,portable</tags>
+  </product>
+
+  <product category="Electronics">
+    <id>23</id>
+    <img>../../assets/images/gaming-mouse.png</img>
+    <name>GX Gaming Mouse</name>
+    <description>RGB optical gaming mouse with customizable DPI and buttons.</description>
+    <price>35.00</price>
+    <quantity>75</quantity>
+    <tags>gaming,mouse,RGB</tags>
+  </product>
+
+  <product category="Electronics">
+    <id>24</id>
+    <img>../../assets/images/mechanical-keyboard.png</img>
+    <name>MechaKeys TKL</name>
+    <description>Tenkeyless mechanical keyboard with blue switches and backlight.</description>
+    <price>65.00</price>
+    <quantity>45</quantity>
+    <tags>keyboard,mechanical,gaming</tags>
+  </product>
+
+  <product category="Electronics">
+    <id>25</id>
+    <img>../../assets/images/powerbank.png</img>
+    <name>PowerMax 20000mAh</name>
+    <description>High-capacity portable power bank with fast charging support.</description>
+    <price>30.00</price>
+    <quantity>90</quantity>
+    <tags>powerbank,portable,charging</tags>
+  </product>
+
+  <product category="Electronics">
+    <id>26</id>
+    <img>../../assets/images/smartphone-x.png</img>
+    <name>Smartphone X10</name>
+    <description>6.5-inch display smartphone with quad-camera and fast processor.</description>
+    <price>599.00</price>
+    <quantity>25</quantity>
+    <tags>smartphone,mobile,camera</tags>
+  </product>
+
+  <product category="Electronics">
+    <id>27</id>
+    <img>../../assets/images/vr-headset.png</img>
+    <name>ImmersiVR Headset</name>
+    <description>Wireless VR headset for immersive gaming and 360° videos.</description>
+    <price>299.00</price>
+    <quantity>10</quantity>
+    <tags>vr,headset,gaming</tags>
+  </product>
+
+    <product category="Clothing">
+    <id>28</id>
+    <img>../../assets/images/denim-jacket.png</img>
+    <name>Denim Jacket</name>
+    <description>Classic blue denim jacket for everyday style.</description>
+    <price>60.00</price>
+    <quantity>30</quantity>
+    <tags>jacket,denim,casual</tags>
+  </product>
+
+  <product category="Clothing">
+    <id>29</id>
+    <img>../../assets/images/plain-white-tee.png</img>
+    <name>Plain White Tee</name>
+    <description>Soft cotton white t-shirt for a minimalist look.</description>
+    <price>15.00</price>
+    <quantity>100</quantity>
+    <tags>shirt,plain,basic</tags>
+  </product>
+
+  <product category="Clothing">
+    <id>30</id>
+    <img>../../assets/images/running-shorts.png</img>
+    <name>Running Shorts</name>
+    <description>Lightweight, quick-dry shorts perfect for workouts.</description>
+    <price>25.00</price>
+    <quantity>60</quantity>
+    <tags>shorts,athletic,running</tags>
+  </product>
+
+  <product category="Clothing">
+    <id>31</id>
+    <img>../../assets/images/summer-dress.png</img>
+    <name>Summer Dress</name>
+    <description>Floral dress designed for comfort in warm weather.</description>
+    <price>40.00</price>
+    <quantity>35</quantity>
+    <tags>dress,floral,summer</tags>
+  </product>
+
+  <product category="Clothing">
+    <id>32</id>
+    <img>../../assets/images/cargo-pants.png</img>
+    <name>Cargo Pants</name>
+    <description>Durable cargo pants with multiple pockets for utility.</description>
+    <price>50.00</price>
+    <quantity>25</quantity>
+    <tags>pants,cargo,utility</tags>
+  </product>
+
+  <product category="Clothing">
+    <id>33</id>
+    <img>../../assets/images/hooded-flannel.png</img>
+    <name>Hooded Flannel Shirt</name>
+    <description>Cozy flannel shirt with detachable hood.</description>
+    <price>38.00</price>
+    <quantity>20</quantity>
+    <tags>flannel,hooded,warm</tags>
+  </product>
+
+  <product category="Clothing">
+    <id>34</id>
+    <img>../../assets/images/polo-shirt.png</img>
+    <name>Polo Shirt</name>
+    <description>Smart casual polo shirt for everyday or semi-formal use.</description>
+    <price>28.00</price>
+    <quantity>40</quantity>
+    <tags>shirt,polo,casual</tags>
+  </product>
+
+  <product category="Clothing">
+    <id>35</id>
+    <img>../../assets/images/track-jacket.png</img>
+    <name>Track Jacket</name>
+    <description>Lightweight jacket ideal for warm-ups and cool-downs.</description>
+    <price>55.00</price>
+    <quantity>22</quantity>
+    <tags>jacket,track,athletic</tags>
+  </product>
+
+  <product category="Clothing">
+    <id>36</id>
+    <img>../../assets/images/beanie-hat.png</img>
+    <name>Beanie Hat</name>
+    <description>Soft knit beanie to keep you warm during colder days.</description>
+    <price>12.00</price>
+    <quantity>80</quantity>
+    <tags>hat,beanie,winter</tags>
+  </product>
+  <product category="Accessories">
+    <id>37</id>
+    <img>../../assets/images/sunglasses-classic.png</img>
+    <name>Classic Sunglasses</name>
+    <description>UV-protected sunglasses with a timeless design.</description>
+    <price>25.00</price>
+    <quantity>50</quantity>
+    <tags>sunglasses,uv,style</tags>
+  </product>
+
+  <product category="Accessories">
+    <id>39</id>
+    <img>../../assets/images/fashion-bracelet.png</img>
+    <name>Leather Bracelet</name>
+    <description>Minimalist leather bracelet for a stylish touch.</description>
+    <price>18.00</price>
+    <quantity>75</quantity>
+    <tags>bracelet,leather,fashion</tags>
+  </product>
+
+  <product category="Accessories">
+    <id>40</id>
+    <img>../../assets/images/backpack-urban.png</img>
+    <name>Urban Backpack</name>
+    <description>Spacious backpack with padded compartments for daily use.</description>
+    <price>45.00</price>
+    <quantity>30</quantity>
+    <tags>bag,backpack,travel</tags>
+  </product>
+
+  <product category="Accessories">
+    <id>41</id>
+    <img>../../assets/images/phone-stand.png</img>
+    <name>Foldable Phone Stand</name>
+    <description>Adjustable stand compatible with most smartphones and tablets.</description>
+    <price>10.00</price>
+    <quantity>100</quantity>
+    <tags>phone,stand,accessory</tags>
+  </product>
+  <product category="Home">
+    <id>42</id>
+    <img>../../assets/images/ceramic-vase.png</img>
+    <name>Ceramic Vase</name>
+    <description>Elegant hand-painted ceramic vase for home decor.</description>
+    <price>25.00</price>
+    <quantity>40</quantity>
+    <tags>vase,ceramic,decor</tags>
+  </product>
+
+  <product category="Home">
+    <id>43</id>
+    <img>../../assets/images/wooden-cutting-board.png</img>
+    <name>Wooden Cutting Board</name>
+    <description>Durable hardwood cutting board with juice groove.</description>
+    <price>18.00</price>
+    <quantity>50</quantity>
+    <tags>cutting-board,wood,kitchen</tags>
+  </product>
+
+  <product category="Home">
+    <id>44</id>
+    <img>../../assets/images/linen-tablecloth.png</img>
+    <name>Linen Tablecloth</name>
+    <description>Natural linen tablecloth with classic woven texture.</description>
+    <price>30.00</price>
+    <quantity>35</quantity>
+    <tags>tablecloth,linen,home</tags>
+  </product>
+
+  <product category="Home">
+    <id>45</id>
+    <img>../../assets/images/cotton-curtains.png</img>
+    <name>Cotton Curtains</name>
+    <description>Lightweight cotton curtains, perfect for natural light filtering.</description>
+    <price>40.00</price>
+    <quantity>20</quantity>
+    <tags>curtains,cotton,window</tags>
+  </product>
+
+
 </products>

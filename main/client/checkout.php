@@ -58,6 +58,32 @@
         width: 100px;
         height: auto;
         }
+        :root {
+        --bs-primary: #FFB300;
+        }
+
+        .btn-primary {
+            background-color: #FFB300;
+            border-color: #FFB300;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background-color: #e6a000;
+            border-color: #e6a000;
+        }
+
+        .text-primary {
+            color: #FFB300 !important;
+        }
+
+        .bg-primary {
+            background-color: #FFB300 !important;
+        }
+
+        .badge.bg-primary {
+            background-color: #FFB300 !important;
+        }
     </style>
     </head>
     <body>
@@ -142,7 +168,8 @@
                         }
                     }
                 ?>
-            </form>
+            </form><br>
+            <button class="btn btn-primary btn-lg w-100" onclick="window.location.href='product_list.php'">Cancel</button>
         </div>
 
         <!-- Product Summary -->

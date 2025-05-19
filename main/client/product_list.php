@@ -1,5 +1,4 @@
 <?php
-
     include ("../conn.php");
     session_start();
 
@@ -25,22 +24,22 @@
 
         $productCategory = $p->getAttribute('category');
         $productName = $p->getElementsByTagName('name')->item(0)->textContent ?? '';
+        $productTags = $p->getElementsByTagName('tags')->item(0)->textContent ?? '';
+
+        $searchLower = strtolower($search);
+        $nameLower = strtolower($productName);
+        $tagsLower = strtolower($productTags);
 
         $categoryMatch = empty($category) || strtolower($category) === 'all' || $productCategory === $category;
 
-        $searchMatch = empty($search) || stripos($productName, $search) !== false;
+        $searchMatch = empty($search) ||
+                       strpos($nameLower, $searchLower) !== false ||
+                       strpos($tagsLower, $searchLower) !== false;
 
         if ($categoryMatch && $searchMatch) {
             $filteredProducts[] = $p;
         }
     }
-
-    $totalFiltered = count($filteredProducts);
-    $totalPages = ceil($totalFiltered / $productsPerPage);
-    $startIndex = ($page - 1) * $productsPerPage;
-    $productsToShow = array_slice($filteredProducts, $startIndex, $productsPerPage);
-
-    $defaultImage = '../../assets/images/alden.png';
 
     $totalFiltered = count($filteredProducts);
     $totalPages = max(1, ceil($totalFiltered / $productsPerPage));
@@ -49,7 +48,9 @@
 
     $productsToShow = array_slice($filteredProducts, $startIndex, $productsPerPage);
 
+    $defaultImage = '../../assets/images/alden.png';
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -325,10 +326,11 @@
                     <div id="aside" class="col-md-3">
                         <div class="aside">
                             <h3 class="aside-title">Categories</h3>
-                            <div class="checkbox-filter">
-                                <div class="input-checkbox">
+                            <div class="radio-filter">
+                                <div class="input-radio" style="margin-bottom: 10px;">
                                     <input 
-                                        type="checkbox" 
+                                        type="radio" 
+                                        name="category" 
                                         id="category-all" 
                                         onclick="location.href='?category=all&search=<?= $searchQuery ?>'" 
                                         <?= (empty($category) || $selectedCategory === 'all') ? 'checked' : '' ?>
@@ -340,9 +342,10 @@
                                     $catLower = strtolower($cat);
                                     $checked = ($catLower === $selectedCategory) ? 'checked' : '';
                                 ?>
-                                    <div class="input-checkbox">
+                                    <div class="input-radio" style="margin-bottom: 10px;">
                                         <input 
-                                            type="checkbox" 
+                                            type="radio" 
+                                            name="category" 
                                             id="category-<?= htmlspecialchars($catLower) ?>" 
                                             onclick="location.href='?category=<?= htmlspecialchars($cat) ?>&search=<?= $searchQuery ?>'" 
                                             <?= $checked ?>
@@ -352,7 +355,6 @@
                                         </label>
                                     </div>
                                 <?php endforeach; ?>
-
                             </div>
                         </div>
                     </div>

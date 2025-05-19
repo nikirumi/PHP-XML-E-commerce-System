@@ -304,7 +304,7 @@
 												echo "
 													<div class='product'>
 														<div class='product-img'>
-															<img src='../../assets/images/alden.png' alt=''>
+															<img src='../../assets/images/categories/$encodedCategory.png' alt=''>
 														</div>
 														<div class='product-body text-center'>
 															<h3 class='product-name'>

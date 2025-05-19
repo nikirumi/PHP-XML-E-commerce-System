@@ -32,6 +32,10 @@
         die('Product not found.');
     }
 
+    $tagsString = $foundProduct->getElementsByTagName('tags')->item(0)->nodeValue ?? '';
+    $tags = array_filter(array_map('trim', explode(',', $tagsString)));
+
+
     $username = $_SESSION['client_username'];
 
     $name = $foundProduct->getElementsByTagName('name')->item(0)->nodeValue;
@@ -410,49 +414,49 @@
                     </div>
 
                     <script>
-                    document.addEventListener('DOMContentLoaded', () => {
-                    const upBtn = document.querySelector('.qty-up');
-                    const downBtn = document.querySelector('.qty-down');
-                    const input = document.getElementById('cartQty');
-                    const hiddenQty = document.getElementById('hiddenQty');
-                    const placeOrderBtn = document.getElementById('placeOrderBtn');
-                    const productId = <?= json_encode($productId) ?>;
+                        document.addEventListener('DOMContentLoaded', () => {
+                        const upBtn = document.querySelector('.qty-up');
+                        const downBtn = document.querySelector('.qty-down');
+                        const input = document.getElementById('cartQty');
+                        const hiddenQty = document.getElementById('hiddenQty');
+                        const placeOrderBtn = document.getElementById('placeOrderBtn');
+                        const productId = <?= json_encode($productId) ?>;
 
-                    if (!upBtn || !downBtn || !input || !hiddenQty || !placeOrderBtn) return;
+                        if (!upBtn || !downBtn || !input || !hiddenQty || !placeOrderBtn) return;
 
-                    // Remove any previously attached handlers (optional, just in case)
-                    upBtn.replaceWith(upBtn.cloneNode(true));
-                    downBtn.replaceWith(downBtn.cloneNode(true));
+                        // Remove any previously attached handlers (optional, just in case)
+                        upBtn.replaceWith(upBtn.cloneNode(true));
+                        downBtn.replaceWith(downBtn.cloneNode(true));
 
-                    // Re-query buttons after clone
-                    const newUpBtn = document.querySelector('.qty-up');
-                    const newDownBtn = document.querySelector('.qty-down');
+                        // Re-query buttons after clone
+                        const newUpBtn = document.querySelector('.qty-up');
+                        const newDownBtn = document.querySelector('.qty-down');
 
-                    newUpBtn.addEventListener('click', e => {
-                        e.preventDefault();
-                        let current = parseInt(input.value) || 1;
-                        const max = parseInt(input.max) || 100;
-                        if (current < max) input.value = current + 1;
-                    });
+                        newUpBtn.addEventListener('click', e => {
+                            e.preventDefault();
+                            let current = parseInt(input.value) || 1;
+                            const max = parseInt(input.max) || 100;
+                            if (current < max) input.value = current + 1;
+                        });
 
-                    newDownBtn.addEventListener('click', e => {
-                        e.preventDefault();
-                        let current = parseInt(input.value) || 1;
-                        const min = parseInt(input.min) || 1;
-                        if (current > min) input.value = current - 1;
-                    });
+                        newDownBtn.addEventListener('click', e => {
+                            e.preventDefault();
+                            let current = parseInt(input.value) || 1;
+                            const min = parseInt(input.min) || 1;
+                            if (current > min) input.value = current - 1;
+                        });
 
-                    document.getElementById('addToCartForm').addEventListener('submit', e => {
-                        hiddenQty.value = input.value;
-                    });
+                        document.getElementById('addToCartForm').addEventListener('submit', e => {
+                            hiddenQty.value = input.value;
+                        });
 
-                    placeOrderBtn.addEventListener('click', () => {
-                        const quantity = parseInt(input.value) || 1;
-                        const params = new URLSearchParams();
-                        params.append(`id[${productId}]`, quantity);
-                        window.location.href = `checkout.php?${params.toString()}`;
-                    });
-                    });
+                        placeOrderBtn.addEventListener('click', () => {
+                            const quantity = parseInt(input.value) || 1;
+                            const params = new URLSearchParams();
+                            params.append(`id[${productId}]`, quantity);
+                            window.location.href = `checkout.php?${params.toString()}`;
+                        });
+                        });
                     </script>
 
 
@@ -460,6 +464,14 @@
                     <li>Category:</li>
                     <li><a href="#"><?= htmlspecialchars($category) ?></a></li>
                 </ul>
+
+                <ul class="product-links mt-3">
+                    <li>TAGS:</li>
+                    <?php foreach ($tags as $tag): ?>
+                        <li><a href="#"><?= htmlspecialchars($tag) ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
+
             </div>
         </div>
 
