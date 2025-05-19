@@ -9,7 +9,6 @@
     <quantity>34</quantity>
     <tags>jordan, basketball, retro</tags>
   </product>
-
   <product category="Shoes">
     <id>2</id>
     <img>../../assets/images/adidas_ultraboost.png</img>
@@ -34,7 +33,7 @@
     <name>Hoodie Pro</name>
     <description>Warm and breathable hoodie for all-season comfort.</description>
     <price>45.00</price>
-    <quantity>25</quantity>
+    <quantity>22</quantity>
     <tags>hoodie,comfort,casual</tags>
   </product>
   <product category="Accessories">
@@ -109,7 +108,7 @@
     <quantity>18</quantity>
     <tags>reebok,training,gym</tags>
   </product>
-    <product category="Shoes">
+  <product category="Shoes">
     <id>17</id>
     <img>../../assets/images/newbalance-574.png</img>
     <name>New Balance 574</name>
@@ -118,7 +117,6 @@
     <quantity>28</quantity>
     <tags>new balance,retro,casual</tags>
   </product>
-
   <product category="Shoes">
     <id>18</id>
     <img>../../assets/images/asics-gel.png</img>
@@ -128,7 +126,7 @@
     <quantity>19</quantity>
     <tags>asics,running,gel</tags>
   </product>
-    <product category="Electronics">
+  <product category="Electronics">
     <id>19</id>
     <img>../../assets/images/earbuds-pro.png</img>
     <name>EarBuds Pro</name>
@@ -137,7 +135,6 @@
     <quantity>120</quantity>
     <tags>earbuds,wireless,audio</tags>
   </product>
-
   <product category="Electronics">
     <id>20</id>
     <img>../../assets/images/bluetooth-speaker.png</img>
@@ -147,7 +144,6 @@
     <quantity>60</quantity>
     <tags>speaker,portable,bluetooth</tags>
   </product>
-
   <product category="Electronics">
     <id>21</id>
     <img>../../assets/images/4k-tv.png</img>
@@ -157,7 +153,6 @@
     <quantity>15</quantity>
     <tags>tv,4k,smart,hdr</tags>
   </product>
-
   <product category="Electronics">
     <id>22</id>
     <img>../../assets/images/laptop-slim.png</img>
@@ -167,7 +162,6 @@
     <quantity>12</quantity>
     <tags>laptop,intel,ssd,portable</tags>
   </product>
-
   <product category="Electronics">
     <id>23</id>
     <img>../../assets/images/gaming-mouse.png</img>
@@ -177,7 +171,6 @@
     <quantity>75</quantity>
     <tags>gaming,mouse,RGB</tags>
   </product>
-
   <product category="Electronics">
     <id>24</id>
     <img>../../assets/images/mechanical-keyboard.png</img>
@@ -187,7 +180,6 @@
     <quantity>45</quantity>
     <tags>keyboard,mechanical,gaming</tags>
   </product>
-
   <product category="Electronics">
     <id>25</id>
     <img>../../assets/images/powerbank.png</img>
@@ -197,7 +189,6 @@
     <quantity>90</quantity>
     <tags>powerbank,portable,charging</tags>
   </product>
-
   <product category="Electronics">
     <id>26</id>
     <img>../../assets/images/smartphone-x.png</img>
@@ -207,7 +198,6 @@
     <quantity>25</quantity>
     <tags>smartphone,mobile,camera</tags>
   </product>
-
   <product category="Electronics">
     <id>27</id>
     <img>../../assets/images/vr-headset.png</img>
@@ -217,8 +207,7 @@
     <quantity>10</quantity>
     <tags>vr,headset,gaming</tags>
   </product>
-
-    <product category="Clothing">
+  <product category="Clothing">
     <id>28</id>
     <img>../../assets/images/denim-jacket.png</img>
     <name>Denim Jacket</name>
@@ -227,7 +216,6 @@
     <quantity>30</quantity>
     <tags>jacket,denim,casual</tags>
   </product>
-
   <product category="Clothing">
     <id>29</id>
     <img>../../assets/images/plain-white-tee.png</img>
@@ -237,7 +225,6 @@
     <quantity>100</quantity>
     <tags>shirt,plain,basic</tags>
   </product>
-
   <product category="Clothing">
     <id>30</id>
     <img>../../assets/images/running-shorts.png</img>
@@ -247,7 +234,6 @@
     <quantity>60</quantity>
     <tags>shorts,athletic,running</tags>
   </product>
-
   <product category="Clothing">
     <id>31</id>
     <img>../../assets/images/summer-dress.png</img>
@@ -257,7 +243,6 @@
     <quantity>35</quantity>
     <tags>dress,floral,summer</tags>
   </product>
-
   <product category="Clothing">
     <id>32</id>
     <img>../../assets/images/cargo-pants.png</img>
@@ -267,7 +252,6 @@
     <quantity>25</quantity>
     <tags>pants,cargo,utility</tags>
   </product>
-
   <product category="Clothing">
     <id>33</id>
     <img>../../assets/images/hooded-flannel.png</img>
@@ -277,7 +261,6 @@
     <quantity>20</quantity>
     <tags>flannel,hooded,warm</tags>
   </product>
-
   <product category="Clothing">
     <id>34</id>
     <img>../../assets/images/polo-shirt.png</img>
@@ -287,7 +270,6 @@
     <quantity>40</quantity>
     <tags>shirt,polo,casual</tags>
   </product>
-
   <product category="Clothing">
     <id>35</id>
     <img>../../assets/images/track-jacket.png</img>
@@ -297,7 +279,6 @@
     <quantity>22</quantity>
     <tags>jacket,track,athletic</tags>
   </product>
-
   <product category="Clothing">
     <id>36</id>
     <img>../../assets/images/beanie-hat.png</img>
@@ -316,7 +297,6 @@
     <quantity>50</quantity>
     <tags>sunglasses,uv,style</tags>
   </product>
-
   <product category="Accessories">
     <id>39</id>
     <img>../../assets/images/fashion-bracelet.png</img>
@@ -326,7 +306,6 @@
     <quantity>75</quantity>
     <tags>bracelet,leather,fashion</tags>
   </product>
-
   <product category="Accessories">
     <id>40</id>
     <img>../../assets/images/backpack-urban.png</img>
@@ -336,7 +315,6 @@
     <quantity>30</quantity>
     <tags>bag,backpack,travel</tags>
   </product>
-
   <product category="Accessories">
     <id>41</id>
     <img>../../assets/images/phone-stand.png</img>
@@ -355,7 +333,6 @@
     <quantity>40</quantity>
     <tags>vase,ceramic,decor</tags>
   </product>
-
   <product category="Home">
     <id>43</id>
     <img>../../assets/images/wooden-cutting-board.png</img>
@@ -365,7 +342,6 @@
     <quantity>50</quantity>
     <tags>cutting-board,wood,kitchen</tags>
   </product>
-
   <product category="Home">
     <id>44</id>
     <img>../../assets/images/linen-tablecloth.png</img>
@@ -375,7 +351,6 @@
     <quantity>35</quantity>
     <tags>tablecloth,linen,home</tags>
   </product>
-
   <product category="Home">
     <id>45</id>
     <img>../../assets/images/cotton-curtains.png</img>
@@ -385,6 +360,4 @@
     <quantity>20</quantity>
     <tags>curtains,cotton,window</tags>
   </product>
-
-
 </products>

@@ -53,4 +53,4 @@
         <total>749.95</total>
         <datetime>2025-05-18 12:55:42</datetime>
     </transaction>
-</transactions>
+<transaction id="T-00005"><username>Bronny</username><product><id>8</id><quantity>3</quantity><price>45</price></product><address>Balagtas, Bulacan, 3002, Philippines</address><method>Cash on Delivery</method><total>135.00</total><datetime>2025-05-19 10:19:58</datetime></transaction></transactions>

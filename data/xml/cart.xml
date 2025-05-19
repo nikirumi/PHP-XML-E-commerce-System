@@ -16,6 +16,6 @@
       <id>1</id>
       <quantity>2</quantity>
     </product>
-  <product><id>8</id><quantity>3</quantity></product></cart>
+  </cart>
   <cart id="Joybooy"/>
 </carts>
