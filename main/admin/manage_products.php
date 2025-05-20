@@ -144,6 +144,13 @@
     <div class="top-links">
       <a href="admin_dashboard.php">← Back to Dashboard</a>
       <a href="add_product.php">+ Add New Product</a>
+      <div style="width: 100%; text-align: right;">
+        <form action="../generate_pdf_products.php" method="POST" style="display: inline-block;">
+            <button type="submit" class="btn btn-sm btn-primary" title="Download PDF">
+                <i class="bi bi-file-earmark-pdf"></i> PDF
+            </button>
+        </form>
+    </div>
     </div>
 
     <form action="manage_products.php" method="post" class="search-form">
@@ -268,6 +275,13 @@
         ?>
       </tbody>
     </table>
+    <div style="width: 100%; text-align: right;">
+        <form action="../generate_pdf_products.php" method="POST" style="display: inline-block;">
+            <button type="submit" class="btn btn-sm btn-primary" title="Download PDF">
+                <i class="bi bi-file-earmark-pdf"></i> PDF
+            </button>
+        </form>
+    </div>
   </div>
 
   <script src="../../assets/js/bootstrap.bundle.min.js"></script>

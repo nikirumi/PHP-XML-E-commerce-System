@@ -160,6 +160,13 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
         <?php } ?>
       </tbody>
     </table>
+    <div style="width: 100%; text-align: right;">
+        <form action="../generate_pdf_users.php" method="POST" style="display: inline-block;">
+            <button type="submit" class="btn btn-sm btn-primary" title="Download PDF">
+                <i class="bi bi-file-earmark-pdf"></i> PDF
+            </button>
+        </form>
+    </div>
   </div>
 
   <script src="../../assets/js/bootstrap.bundle.min.js"></script>

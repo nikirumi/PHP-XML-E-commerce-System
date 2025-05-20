@@ -183,14 +183,20 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
             <td rowspan="<?= $rowspan; ?>"><?= $method; ?></td>
             <td rowspan="<?= $rowspan; ?>">₱ <?= number_format($total, 2); ?></td>
             <td rowspan="<?= $rowspan; ?>"><?= $datetime; ?></td>
-            <td rowspan="<?= $rowspan; ?>">
+            <td rowspan="<?= $rowspan; ?>" style="display: flex; flex-direction:horizontal;">
               <form action="delete_users.php" method="POST" onsubmit="return confirm('Are you sure you want to remove this transaction?')">
                 <input type="hidden" name="id" value="<?= $transactionId; ?>">
                 <button type="submit" class="btn btn-sm btn-danger" title="Delete Transaction">
                     <i class="bi bi-trash"></i> Delete
                 </button>
-
               </form>
+              <form action="../generate_pdf_transactions.php" method="POST" style="margin-left: 5px;">
+                  <input type="hidden" name="id" value="<?= $transactionId; ?>">
+                  <button type="submit" class="btn btn-sm btn-primary" title="Download PDF">
+                      <i class="bi bi-file-earmark-pdf"></i> PDF
+                  </button>
+              </form>
+
             </td>
           <?php endif; ?>
         </tr>

@@ -364,6 +364,7 @@
 									<th>Products</th>
 									<th>Total</th>
 									<th>Method</th>
+									<th>Actions</th> <!-- Added header -->
 								</tr>
 							</thead>
 							<tbody>
@@ -397,6 +398,14 @@
 									</td>
 									<td>₱<?= number_format((float)$tx->total, 2) ?></td>
 									<td><?= htmlspecialchars($tx->method) ?></td>
+									<td>
+										<form action="../generate_pdf_transactions.php" method="POST" target="_blank" style="display:inline;">
+											<input type="hidden" name="id" value="<?= htmlspecialchars($tx['id']) ?>">
+											<button type="submit" class="btn btn-sm btn-primary" title="View PDF">
+												<i class="bi bi-file-earmark-pdf"></i> View PDF
+											</button>
+										</form>
+									</td>
 								</tr>
 							<?php endforeach; ?>
 							</tbody>
