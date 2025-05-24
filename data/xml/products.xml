@@ -351,13 +351,4 @@
     <quantity>35</quantity>
     <tags>tablecloth,linen,home</tags>
   </product>
-  <product category="Home">
-    <id>45</id>
-    <img>../../assets/images/cotton-curtains.png</img>
-    <name>Cotton Curtains</name>
-    <description>Lightweight cotton curtains, perfect for natural light filtering.</description>
-    <price>40.00</price>
-    <quantity>20</quantity>
-    <tags>curtains,cotton,window</tags>
-  </product>
 </products>

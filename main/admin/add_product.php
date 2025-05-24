@@ -95,12 +95,8 @@
       <a href="manage_products.php">← View Product List</a>
     </div>
 
-    <form action="add_product.php" method="post" enctype="multipart/form-data">
-      <div class="form-group">
-        <label for="id">Product ID</label>
-        <input type="text" class="form-control" name="id" id="id" required />
-      </div>
-
+    <form action="add_product_logic.php" method="post" enctype="multipart/form-data">
+      
       <div class="form-group">
         <label for="img">Upload Image</label>
         <input type="file" class="form-control-file" name="img" id="img" accept="image/*" required />
@@ -138,9 +134,11 @@
       </div>
 
       <div class="text-end">
-        <input type="submit" class="btn btn-primary px-4" value="Add Product" />
+        <input type="submit" class="btn btn-primary px-4" value="Add Product" name="add" />
       </div>
     </form>
+
+    
   </div>
 
   <script src="../../assets/js/bootstrap.bundle.min.js"></script>

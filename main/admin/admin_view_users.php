@@ -16,6 +16,8 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
   <title>View Client Users - BuyBuzz Admin</title>
   <link rel="stylesheet" href="../../assets/css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="../../assets/js/bootstrap.min.js"></script> <!-- Should be Bootstrap 4 version -->
 
   <style>
     body {
@@ -119,7 +121,7 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
     <table class="table table-bordered table-hover">
       <thead>
         <tr>
-          <th>ID / Username</th>
+          <th>Username</th>
           <th>Name</th>
           <th>Email</th>
           <th>Address</th>
@@ -147,14 +149,14 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
             <td><?= $email ?></td>
             <td><?= $address ?></td>
             <td>
-              <form action="delete_users.php" method="POST" style="display:inline" onsubmit="return confirm('Are you sure you want to remove this User?');">
-                <input type="hidden" name="id" value="<?= $id ?>">
-                <button type="submit" name="delete" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to remove this User?');" title="Delete User">
-                    <i class="bi bi-trash"></i> Delete
-                </button>
+              <button type="button" class="btn btn-sm btn-danger"
+                      data-toggle="modal" 
+                      data-target="#confirmDeleteModal"
+                      onclick="document.getElementById('deleteUserId').value='<?= $id ?>';">
+                <i class="bi bi-trash"></i> Delete
+              </button>
 
 
-              </form>
             </td>
           </tr>
         <?php } ?>
@@ -169,6 +171,45 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
     </div>
   </div>
 
+<!-- Password Confirmation Modal -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <form id="modalDeleteForm" method="POST" action="delete_users.php">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirm Deletion</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>Enter your admin password to delete this user:</p>
+          <input type="password" class="form-control" name="admin_password" required>
+          <input type="hidden" name="id" id="deleteUserId">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" name="delete" class="btn btn-danger">Confirm Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
   <script src="../../assets/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    function openConfirmModal(userId) {
+      document.getElementById("deleteUserId").value = userId;
+      const modal = new bootstrap.Modal(document.getElementById('confirmDeleteModal'));
+      modal.show();
+    }
+  </script>
+
+
+
+
 </body>
 </html>

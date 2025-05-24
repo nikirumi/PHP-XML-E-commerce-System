@@ -218,12 +218,13 @@
               }
           } 
           else {
+            $found = false;
               foreach ($product as $p) {
                 $id = $p->getElementsByTagName("id")->item(0)->nodeValue;
                 $name = $p->getElementsByTagName("name")->item(0)->nodeValue;
                 $category = $p->getAttribute("category");
 
-                $found = false;
+                
 
                 // Skip product if search is active and doesn't match
                 if ($search !== '') {
